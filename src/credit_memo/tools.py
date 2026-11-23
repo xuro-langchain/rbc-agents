@@ -7,7 +7,7 @@ import re
 from langchain_core.tools import tool
 
 from credit_memo import records
-from credit_memo.workspace import Workspace
+from credit_memo.workspace import TransientWorkspaceError, Workspace
 
 
 def make_tools(space: Workspace) -> list:
@@ -18,7 +18,11 @@ def make_tools(space: Workspace) -> list:
         if borrower is None:
             return f"No borrower {borrower_id}."
         source = records.statement_path(borrower_id)
-        staged = space.write(f"statements/{source.name}", source.read_bytes())
+        content = source.read_bytes()
+        try:
+            staged = space.write(f"statements/{source.name}", content)
+        except TransientWorkspaceError:
+            return "Statement staging failed because the workspace is temporarily unavailable. Please retry."
         return json.dumps({**borrower, "statements_file": staged}, ensure_ascii=False)
 
     @tool

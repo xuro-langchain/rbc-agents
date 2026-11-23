@@ -9,9 +9,13 @@ from __future__ import annotations
 
 import functools
 import pathlib
+import time
 
 from deepagents.backends import LangSmithSandbox, LocalShellBackend
-from langsmith.sandbox import ResourceNotFoundError, SandboxClient
+from langsmith._httpx import httpx
+from langsmith.sandbox import (
+    ResourceNotFoundError, SandboxClient, SandboxClientError, SandboxConnectionError, SandboxNotReadyError,
+)
 
 IMAGE_DIR = pathlib.Path(__file__).resolve().parent / "sandbox"
 VERSION = (IMAGE_DIR / "VERSION").read_text().strip()
@@ -19,6 +23,38 @@ IMAGE = f"credit-analytics-{VERSION}"   # What each analyst sandbox boots from.
 DEV_IMAGE = f"creditlib-dev-{VERSION}"  # The library with its tests, for the agent that maintains it.
 ROOT = "/work"
 IDLE_SECONDS = 300   # A running sandbox costs compute. An idle conversation releases its sandbox quickly.
+
+
+class TransientWorkspaceError(RuntimeError):
+    """A workspace operation exhausted its transient failure retries."""
+
+
+def _transient(error: Exception) -> bool:
+    seen = set()
+    connection_failure = False
+    while error is not None and id(error) not in seen:
+        seen.add(id(error))
+        status = getattr(getattr(error, "response", None), "status_code", None)
+        if status is not None:
+            return status == 409 or 500 <= status < 600
+        connection_failure |= isinstance(error, (ConnectionError, TimeoutError, httpx.TransportError,
+                                                  SandboxConnectionError, SandboxNotReadyError))
+        if isinstance(error, SandboxClientError) and "connection closed" in str(error).lower():
+            connection_failure = True
+        error = error.__cause__ or error.__context__
+    return connection_failure
+
+
+def _retry_workspace(operation, *args):
+    for attempt in range(3):
+        try:
+            return operation(*args)
+        except Exception as error:
+            if not _transient(error):
+                raise
+            if attempt == 2:
+                raise TransientWorkspaceError("Workspace is temporarily unavailable.") from error
+            time.sleep(0.5 * 2 ** attempt)
 
 
 class Workspace:
@@ -46,12 +82,12 @@ class SandboxWorkspace(Workspace):
             self.sandbox = self.client.create_sandbox(
                 snapshot_id=_image_id(), name=self.name, labels={"app": "credit-memo"},
                 idle_ttl_seconds=IDLE_SECONDS, delete_after_stop_seconds=IDLE_SECONDS)
-            self.sandbox.run(f"mkdir -p {ROOT}/statements {ROOT}/output")
+            _retry_workspace(self.sandbox.run, f"mkdir -p {ROOT}/statements {ROOT}/output")
         self.backend = LangSmithSandbox(sandbox=self.sandbox)
 
     def write(self, name: str, content: bytes) -> str:
         path = f"{ROOT}/{name}"
-        self.sandbox.write(path, content)
+        _retry_workspace(self.sandbox.write, path, content)
         return path
 
     def reset(self) -> None:
