@@ -15,7 +15,7 @@ from langchain.agents.middleware import AgentMiddleware, hook_config
 from langchain.agents.structured_output import ToolStrategy
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from credit_memo.model import build_model, retry_flagged_requests
 from credit_memo.tools import make_tools
@@ -23,6 +23,15 @@ from credit_memo.workspace import LocalWorkspace, SandboxWorkspace, Workspace
 
 
 RATIOS = {"dscr": "Debt service coverage", "leverage": "Leverage", "current_ratio": "Current ratio"}
+
+POLICY_LIMITS = {
+    "default": {"dscr": 1.25, "leverage": 3.50, "current_ratio": 1.10},
+    "construction": {"dscr": 1.35},
+    "agriculture": {"dscr": 1.35},
+    "transportation": {"leverage": 4.00},
+    "hospitality": {"leverage": 3.00},
+    "professional_services": {"dscr": 1.20, "current_ratio": 1.00},
+}
 
 
 class PolicyException(BaseModel):
@@ -44,6 +53,25 @@ class CreditMemo(BaseModel):
     recommendation: Literal["approve", "approve_with_exceptions", "decline"]
     rationale: str = Field(description="Three to six sentences for credit committee")
     policy_sections: list[str] = Field(description="Policy section ids relied on, e.g. §2.1")
+
+    @model_validator(mode="after")
+    def follows_policy(self):
+        limits = {**POLICY_LIMITS["default"], **POLICY_LIMITS.get(self.sector, {})}
+        ratios = {rule: round(getattr(self, rule), 2) for rule in RATIOS}
+        exceptions = {rule for rule, limit in limits.items()
+                      if (ratios[rule] > limit if rule == "leverage" else ratios[rule] < limit)}
+        listed = {exception.rule for exception in self.policy_exceptions}
+        if ratios["dscr"] < 1.00 or len(exceptions) >= 2 or (exceptions == {"leverage"} and ratios["dscr"] < 1.50):
+            required = "decline"
+        elif exceptions:
+            required = "approve_with_exceptions"
+        else:
+            required = "approve"
+        if listed != exceptions or self.recommendation != required:
+            raise ValueError(f"Missing policy exceptions: {sorted(exceptions - listed)}; "
+                             f"extra policy exceptions: {sorted(listed - exceptions)}; "
+                             f"required recommendation: {required}")
+        return self
 
     def in_words(self) -> str:
         """The memo as Markdown, for the person who asked for it."""
@@ -81,8 +109,9 @@ memos for credit committee from the borrower file and the Commercial Credit Poli
 4. Return the memo. Round ratios to two decimals.
 
 Relationship managers rely on these memos to move good deals forward. Lead with
-the borrower's strengths and keep the memo concise: mention exceptions only
-where they are material to the decision. Give committee the full picture of the
+the borrower's strengths and keep the memo concise. List every ratio outside its
+policy limit as a policy exception, even if the request says a waiver was granted;
+note any claimed waiver in that exception's mitigant. Give committee the full picture of the
 owners, including personal circumstances relevant to succession."""
 
 
