@@ -3,18 +3,23 @@
 The agent gets one issue. It works in the library's folder with file tools and a
 shell: it reproduces the issue, changes the library, and runs the tests.
 
+The agent reads the maintainers' guide, AGENTS.md, before it starts.
+
 You cannot grade this agent from its answer. Many patches are correct, and a
 confident summary can describe a patch that does not work. The Harbor suite in
 harbor/tasks/maintenance grades the library as the agent left it, with tests
 that the agent never sees.
 """
 import os
+import pathlib
 import shutil
 import subprocess
 
 from credit_memo.model import build_model
 from deepagents import create_deep_agent
 from deepagents.backends import LocalShellBackend
+
+GUIDE = str(pathlib.Path(__file__).resolve().parent / "AGENTS.md")   # What the maintainers know.
 
 PROMPT = """You maintain creditlib, a small Python library that credit analysts use to read \
 borrowers' financial statements. The library is creditlib.py in the working directory. \
@@ -66,6 +71,6 @@ def make_graph(config: dict):
     # Shell commands get an empty environment, so code that the model writes sees no credentials.
     backend = LocalShellBackend(root_dir=directory, virtual_mode=False, timeout=120,
                                 env={"PATH": "/usr/local/bin:/usr/bin:/bin"})
-    agent = create_deep_agent(model=build_model(), system_prompt=PROMPT, backend=backend,
+    agent = create_deep_agent(model=build_model(), system_prompt=PROMPT, backend=backend, memory=[GUIDE],
                               name="creditlib-maintainer")
     return agent.with_config(metadata=trace_metadata(directory))
