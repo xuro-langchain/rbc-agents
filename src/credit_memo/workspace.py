@@ -16,7 +16,10 @@ from langsmith.sandbox import ResourceNotFoundError, SandboxClient
 IMAGE_DIR = pathlib.Path(__file__).resolve().parent / "sandbox"
 VERSION = (IMAGE_DIR / "VERSION").read_text().strip()
 IMAGE = f"credit-analytics-{VERSION}"   # What each analyst sandbox boots from.
-DEV_IMAGE = f"creditlib-dev-{VERSION}"  # The library with its tests, for the agent that maintains it.
+
+# The repository that the coding agent's Harbor tasks start from: a snapshot of the library, with its own version.
+SUITE_DIR = pathlib.Path(__file__).resolve().parents[2] / "harbor" / "environments" / "creditlib"
+SUITE_IMAGE = f"creditlib-suite-{(SUITE_DIR / 'VERSION').read_text().strip()}" if SUITE_DIR.exists() else None
 ROOT = "/work"
 IDLE_SECONDS = 300   # A running sandbox costs compute. An idle conversation releases its sandbox quickly.
 

@@ -39,7 +39,7 @@ A few things to know before you read the code:
 | `data/` | Borrowers, statements and the credit policy. |
 | `evals/` | Reference memos, the certification dataset and this team's evaluators. |
 | `harbor/` | Harbor tasks, where a verifier grades what an agent leaves behind: the memo it files, or the library it patched. |
-| `scripts/` | `ask.py`, `build_image.py`, `deploy.sh` and `traffic.py`. |
+| `scripts/` | `ask.py`, `build_image.py`, `deploy.sh`, `traffic.py` and `maintain.py`. |
 | `agent.yaml` | The settings the certification gate reads. |
 
 ## Set up
@@ -89,9 +89,9 @@ The gate only does a full run when a change could affect how the agent behaves. 
 
 `creditlib` is the statement library in the image. A second agent, `creditlib-maintainer`, takes an issue from an analyst and patches the library. It's a [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) agent with file tools and a shell, defined in [`src/creditlib_maintainer/agent.py`](src/creditlib_maintainer/agent.py), and registered in LangSmith as a [coding agent](https://docs.langchain.com/langsmith/coding-agents).
 
-The `creditlib-dev` image is its workplace: `creditlib.py`, a second module that reads the same statement files (`trend.py`, the analysts' trend tables), and the tests for both.
+It works on `creditlib.py`, on a second module that reads the same statement files (`trend.py`, the analysts' trend tables), and on the tests for both.
 
-You can't grade a patch from the agent's answer. Many patches are correct, and a summary that says "fixed, tests pass" can describe one that isn't. So the `maintenance` Harbor suite grades the outcome. Each task is one issue, and each trial boots the image, lets the agent work, then runs tests the agent never saw against the repository it left behind:
+You can't grade a patch from the agent's answer. Many patches are correct, and a summary that says "fixed, tests pass" can describe one that isn't. So the `maintenance` Harbor suite grades the outcome. Each task is one issue. Each trial boots a pinned snapshot of the library ([`harbor/environments/creditlib/`](harbor/environments/creditlib/)), lets the agent work, then runs tests the agent never saw against the repository it left behind:
 
 | Check | What it means |
 |---|---|
@@ -112,7 +112,8 @@ The platform certifies this agent on that suite. The gate runs it on every pull 
 | Run the gate locally | `uv run --env-file .env python <platform repo>/gate/certify.py --agent-repo .` |
 | Check that the Harbor tasks are solvable | `harbor/run.sh starter oracle` |
 | Run the agent on the Harbor tasks | `harbor/run.sh starter` |
-| Run the coding agent on its issues | `harbor/run.sh maintenance` |
+| Grade the coding agent on its Harbor tasks | `harbor/run.sh maintenance` |
+| Give the coding agent an issue from its backlog, in a sandbox, on a new branch | `uv run --env-file .env python scripts/maintain.py src/creditlib_maintainer/issues/<issue>.md --pr` |
 | Scaffold a Harbor task for a borrower | `uv run python harbor/new_task.py <suite> <borrower id>` |
 | Deploy to an environment | `scripts/deploy.sh staging` |
 | Send traffic to an environment | `uv run --env-file .env python scripts/traffic.py staging --n 20` |

@@ -1,6 +1,6 @@
 # A backlog for the coding agent
 
-Issues that analysts could file against `creditlib`. Give one to the agent:
+Issues that analysts could file against `creditlib`. Give one to the agent. It works in a LangSmith sandbox and never on your computer:
 
 ```bash
 uv run --env-file .env python scripts/maintain.py src/creditlib_maintainer/issues/03-ratios-helper.md
