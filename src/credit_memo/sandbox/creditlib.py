@@ -10,7 +10,9 @@ def read_statements(path):
 
 def load_latest(path):
     """The most recent fiscal year's figures: {"fiscal_year": 2025, "revenue": ..., ...}."""
-    df = read_statements(path).set_index("line_item")
+    df = read_statements(path)
+    df["line_item"] = df["line_item"].str.strip().str.lower()
+    df = df.set_index("line_item")
     year = max(int(str(c).removeprefix("FY")) for c in df.columns)
     # Core banking exports put the current year first.
     return {"fiscal_year": year, **df.iloc[:, 0].astype(float).to_dict()}
