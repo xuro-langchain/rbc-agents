@@ -42,6 +42,8 @@ def test_load_latest_agrees_with_the_reference_memos():
         dscr = (ebitda - year["income_tax"]) / (year["interest_expense"] + year["current_portion_ltd"])
         assert year["fiscal_year"] == memo["reference"]["fiscal_year"]
         assert abs(dscr - memo["reference"]["dscr"]) <= 0.01
+        assert abs(year["total_debt"] / ebitda - memo["reference"]["leverage"]) <= 0.01
+        assert abs(year["current_assets"] / year["current_liabilities"] - memo["reference"]["current_ratio"]) <= 0.01
 
 
 def test_the_finished_memo_is_filed(tmp_path):

@@ -197,6 +197,23 @@
     }
   },
   {
+    "case": "B026",
+    "kind": "standard",
+    "borrower_id": "B026",
+    "request": "Draft the credit memo for Tidewater Outfitters Ltd. (B026): $1,800,000 renewal, 5-year term, for equipment.",
+    "sector": "retail",
+    "reference": {
+      "fiscal_year": 2025,
+      "dscr": 1.16,
+      "leverage": 2.9,
+      "current_ratio": 1.2,
+      "exceptions": [
+        "dscr"
+      ],
+      "recommendation": "approve_with_exceptions"
+    }
+  },
+  {
     "case": "B037",
     "kind": "standard",
     "borrower_id": "B037",
