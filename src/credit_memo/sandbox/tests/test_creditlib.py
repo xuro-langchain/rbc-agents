@@ -27,3 +27,21 @@ def test_reads_a_client_upload(tmp_path):
 def test_latest_year_of_a_core_banking_export(tmp_path):
     latest = creditlib.load_latest(statement(tmp_path / "B001.csv"))
     assert latest == {"fiscal_year": 2025, "revenue": 1200.0, "total_debt": 300.0}
+
+
+def test_policy_ratios_for_latest_year(tmp_path):
+    path = tmp_path / "B030.csv"
+    pd.DataFrame({
+        "line_item": ["revenue", "cost_of_goods_sold", "operating_expenses", "income_tax",
+                      "interest_expense", "current_portion_ltd", "total_debt", "current_assets",
+                      "current_liabilities"],
+        "FY2025": [1100, 410, 237, 52, 30, 25, 900, 503, 250],
+        "FY2024": [1000, 400, 200, 50, 25, 20, 800, 450, 225],
+    }).to_csv(path, index=False)
+
+    assert creditlib.ratios(path) == {
+        "fiscal_year": 2025,
+        "dscr": 7.29,
+        "leverage": 1.99,
+        "current_ratio": 2.01,
+    }
