@@ -39,7 +39,7 @@ A few things to know before you read the code:
 | `data/` | Borrowers, statements and the credit policy. |
 | `evals/` | Reference memos, the certification dataset and this team's evaluators. |
 | `harbor/` | Harbor tasks, where a verifier grades what an agent leaves behind: the memo it files, or the library it patched. |
-| `scripts/` | `ask.py`, `build_image.py`, `deploy.sh` and `traffic.py`. |
+| `scripts/` | `ask.py`, `build_image.py`, `deploy.sh`, `traffic.py` and `maintain.py`. |
 | `agent.yaml` | The settings the certification gate reads. |
 
 ## Set up
@@ -112,7 +112,8 @@ The platform certifies this agent on that suite. The gate runs it on every pull 
 | Run the gate locally | `uv run --env-file .env python <platform repo>/gate/certify.py --agent-repo .` |
 | Check that the Harbor tasks are solvable | `harbor/run.sh starter oracle` |
 | Run the agent on the Harbor tasks | `harbor/run.sh starter` |
-| Run the coding agent on its issues | `harbor/run.sh maintenance` |
+| Grade the coding agent on its Harbor tasks | `harbor/run.sh maintenance` |
+| Give the coding agent an issue from its backlog, in a sandbox, on a new branch | `uv run --env-file .env python scripts/maintain.py src/creditlib_maintainer/issues/<issue>.md --pr` |
 | Scaffold a Harbor task for a borrower | `uv run python harbor/new_task.py <suite> <borrower id>` |
 | Deploy to an environment | `scripts/deploy.sh staging` |
 | Send traffic to an environment | `uv run --env-file .env python scripts/traffic.py staging --n 20` |
