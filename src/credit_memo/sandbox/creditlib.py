@@ -11,5 +11,6 @@ def load_latest(path):
     """The most recent fiscal year's figures: {"fiscal_year": 2025, "revenue": ..., ...}."""
     df = read_statements(path).set_index("line_item")
     year = max(int(str(c).removeprefix("FY")) for c in df.columns)
-    # Core banking exports put the current year first.
-    return {"fiscal_year": year, **df.iloc[:, 0].astype(float).to_dict()}
+    # Core banking exports put the current year first. Sum repeated line items.
+    figures = df.iloc[:, 0].astype(float).groupby(level=0, sort=False).sum()
+    return {"fiscal_year": year, **figures.to_dict()}
