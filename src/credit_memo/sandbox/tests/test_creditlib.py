@@ -27,3 +27,12 @@ def test_reads_a_client_upload(tmp_path):
 def test_latest_year_of_a_core_banking_export(tmp_path):
     latest = creditlib.load_latest(statement(tmp_path / "B001.csv"))
     assert latest == {"fiscal_year": 2025, "revenue": 1200.0, "total_debt": 300.0}
+
+
+def test_latest_year_of_a_bom_prefixed_core_banking_export(tmp_path):
+    path = tmp_path / "B001.csv"
+    path.write_text("\n\ufeffline_item,FY2025,FY2024\nrevenue,1200,1100\ntotal_debt,300,320\n")
+
+    latest = creditlib.load_latest(path)
+
+    assert latest == {"fiscal_year": 2025, "revenue": 1200.0, "total_debt": 300.0}
