@@ -1,0 +1,5 @@
+# The platform's gate reads these settings.
+agent: credit-memo                    # The name in the platform's registry.
+entrypoint: evals.target:target
+evaluators: evals.evaluators:EVALUATORS
+dataset_tag: cert-2026-11

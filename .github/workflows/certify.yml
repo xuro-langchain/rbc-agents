@@ -1,0 +1,78 @@
+# The platform's gate certifies each change, for each of the two agents in this repository.
+# A certified main branch deploys to the agent's Staging environment and then to Production.
+name: certify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {contents: read, pull-requests: write}
+
+concurrency:
+  group: certify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+  LANGSMITH_WORKSPACE_ID: ${{ vars.LANGSMITH_WORKSPACE_ID }}
+  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Run the tests
+        run: uv run pytest -q
+      - name: Build the image if sandbox/VERSION is new
+        run: uv run python scripts/build_image.py
+
+  certify:
+    needs: test
+    uses: xuro-langchain/rbc-pantheon-platform/.github/workflows/certify.yml@v1
+    secrets: inherit
+
+  # The coding agent shares this repository. It is certified on its Harbor suite, when a change touches it.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      maintainer: ${{ steps.diff.outputs.maintainer }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - id: diff
+        run: |
+          base=${{ github.event.pull_request.base.sha || github.event.before }}
+          touched=false
+          if git cat-file -e "$base" 2>/dev/null; then
+            git diff --quiet "$base" HEAD -- src/creditlib_maintainer harbor/tasks/maintenance || touched=true
+          fi
+          echo "maintainer=$touched" >> "$GITHUB_OUTPUT"
+
+  certify-maintainer:
+    needs: [test, changes]
+    if: needs.changes.outputs.maintainer == 'true'
+    uses: xuro-langchain/rbc-pantheon-platform/.github/workflows/certify.yml@v1
+    with: {agent-file: src/creditlib_maintainer/agent.yaml}
+    secrets: inherit
+
+  staging:
+    needs: certify
+    # Deploy only when the gate did a full run. A change that cannot affect behaviour deploys nothing.
+    if: github.ref == 'refs/heads/main' && needs.certify.outputs.evidence == 'full run'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: scripts/deploy.sh staging
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production   # Add required reviewers to this environment to make promotion an approval.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: scripts/deploy.sh production

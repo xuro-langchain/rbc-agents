@@ -1,0 +1,13 @@
+line_item,FY2025,FY2024,FY2023
+revenue,5005,4755,4505
+cost_of_goods_sold,2851,2406,2507
+operating_expenses,1549,1659,1091
+depreciation_amortization,200,190,180
+interest_expense,145,166,204
+income_tax,65,84,131
+net_income,195,251,393
+current_assets,803,797,1013
+current_liabilities,574,570,723
+total_debt,2268,2589,3402
+current_portion_ltd,188,209,276
+total_equity,2341,3535,2175

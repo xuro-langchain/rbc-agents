@@ -1,0 +1,22 @@
+schema_version = "1.4"
+artifacts = ["/work/creditlib"]
+
+[task]
+name = "creditlib/prior-years"
+version = "1.0.0"
+description = "Analysts need the figures of a prior year"
+keywords = ["creditlib", "feature"]
+
+# The verifier runs in a separate container. The agent cannot see tests/.
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048

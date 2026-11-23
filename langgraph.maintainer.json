@@ -1,0 +1,5 @@
+{
+  "dependencies": ["."],
+  "graphs": {"creditlib_maintainer": "./src/creditlib_maintainer/agent.py:make_graph"},
+  "python_version": "3.12"
+}

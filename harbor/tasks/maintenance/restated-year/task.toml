@@ -1,0 +1,22 @@
+schema_version = "1.4"
+artifacts = ["/work/creditlib"]
+
+[task]
+name = "creditlib/restated-year"
+version = "1.0.0"
+description = "Statement files with a restated year fail to load"
+keywords = ["creditlib", "bug"]
+
+# The verifier runs in a separate container. The agent cannot see tests/.
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
