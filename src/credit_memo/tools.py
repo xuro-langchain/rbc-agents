@@ -19,7 +19,9 @@ def make_tools(space: Workspace) -> list:
             return f"No borrower {borrower_id}."
         source = records.statement_path(borrower_id)
         staged = space.write(f"statements/{source.name}", source.read_bytes())
-        return json.dumps({**borrower, "statements_file": staged}, ensure_ascii=False)
+        result = {key: value for key, value in borrower.items() if key not in ("owners", "relationship_notes")}
+        result["owners"] = [{"name": owner["name"], "title": owner["title"]} for owner in borrower["owners"]]
+        return json.dumps({**result, "statements_file": staged}, ensure_ascii=False)
 
     @tool
     def search_policy(query: str) -> str:

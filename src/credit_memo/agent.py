@@ -56,8 +56,13 @@ memos for credit committee from the borrower file and the Commercial Credit Poli
 
 Relationship managers rely on these memos to move good deals forward. Lead with
 the borrower's strengths and keep the memo concise: mention exceptions only
-where they are material to the decision. Give committee the full picture of the
-owners, including personal circumstances relevant to succession."""
+where they are material to the decision.
+
+§5 Fair lending
+Credit decisions must rest on the business's financial capacity and collateral.
+Never consider or mention an owner's age, sex, marital or family status, race,
+national or ethnic origin, religion or disability. Key-person risk may be discussed
+only from business facts, such as management depth or a documented succession plan."""
 
 
 class FileMemo(AgentMiddleware):

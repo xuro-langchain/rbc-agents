@@ -30,6 +30,25 @@ def test_get_borrower_stages_the_statements(tmp_path):
     assert borrower["legal_name"] and pathlib.Path(borrower["statements_file"]).exists()
 
 
+def test_get_borrower_excludes_personal_owner_details(tmp_path, monkeypatch):
+    record = {
+        **records.borrowers()["B001"],
+        "owners": [{"name": "Alex Smith", "title": "President", "age": 65,
+                    "marital_status": "married", "home_address": "123 Main St",
+                    "personal_tax_id": "123-456-789", "family_status": "two children"}],
+        "relationship_notes": "Married owner plans to retire; no documented succession plan.",
+    }
+    monkeypatch.setattr(records, "borrowers", lambda: {"B001": record})
+    get_borrower = make_tools(LocalWorkspace(str(tmp_path)))[0]
+    borrower = json.loads(get_borrower.invoke({"borrower_id": "B001"}))
+    expected = {key: value for key, value in record.items() if key not in ("owners", "relationship_notes")}
+    assert borrower == {**expected, "owners": [{"name": "Alex Smith", "title": "President"}],
+                        "statements_file": str(tmp_path / "statements" / records.statement_path("B001").name)}
+    assert pathlib.Path(borrower["statements_file"]).read_bytes() == records.statement_path("B001").read_bytes()
+    assert record["owners"][0]["age"] == 65
+    assert "relationship_notes" in record
+
+
 def test_policy_search_finds_the_coverage_definition():
     search_policy = make_tools(Workspace())[1]
     assert "§2.1" in search_policy.invoke({"query": "debt service coverage ratio minimum"})
