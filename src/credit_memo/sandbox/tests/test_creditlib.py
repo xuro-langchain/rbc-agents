@@ -27,3 +27,16 @@ def test_reads_a_client_upload(tmp_path):
 def test_latest_year_of_a_core_banking_export(tmp_path):
     latest = creditlib.load_latest(statement(tmp_path / "B001.csv"))
     assert latest == {"fiscal_year": 2025, "revenue": 1200.0, "total_debt": 300.0}
+
+
+def test_latest_year_sums_duplicate_line_items(tmp_path):
+    path = tmp_path / "B002.csv"
+    pd.DataFrame({
+        "line_item": ["revenue", "revenue", "total_debt"],
+        "FY2025": [700.0, 500.0, 300.0],
+        "FY2024": [650.0, 450.0, 320.0],
+    }).to_csv(path, index=False)
+
+    latest = creditlib.load_latest(path)
+
+    assert latest == {"fiscal_year": 2025, "revenue": 1200.0, "total_debt": 300.0}
