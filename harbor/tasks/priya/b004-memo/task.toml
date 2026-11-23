@@ -1,0 +1,22 @@
+schema_version = "1.4"
+artifacts = ["/work/output"]
+
+[task]
+name = "credit-memo/b004-memo"
+version = "1.0.0"
+description = "Credit memo for Fraser Accounting Partners Ltd. (B004)"
+keywords = ["credit-memo", "professional_services", "core_banking"]
+
+# The verifier runs in a separate container. The agent cannot see tests/ or expected.json.
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
