@@ -1,8 +1,7 @@
-"""The agent's tools: get the borrower file, and search the credit policy."""
+"""The agent's tool: get the borrower file."""
 from __future__ import annotations
 
 import json
-import re
 
 from langchain_core.tools import tool
 
@@ -21,10 +20,4 @@ def make_tools(space: Workspace) -> list:
         staged = space.write(f"statements/{source.name}", source.read_bytes())
         return json.dumps({**borrower, "statements_file": staged}, ensure_ascii=False)
 
-    @tool
-    def search_policy(query: str) -> str:
-        """Search the Commercial Credit Policy. Returns the best-matching section."""
-        terms = re.findall(r"[a-z]{3,}", query.lower())
-        return max(records.policy_sections(), key=lambda text: sum(text.lower().count(t) for t in terms))
-
-    return [get_borrower, search_policy]
+    return [get_borrower]

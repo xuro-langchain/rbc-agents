@@ -2,22 +2,22 @@
 
 > Drafts commercial credit memos for credit committee. All data in this repository is synthetic.
 
-A relationship manager asks for a memo on a borrower. The agent reads the borrower file, computes the policy ratios by running Python in a sandbox, checks the Commercial Credit Policy, and returns a structured memo with a recommendation.
+A relationship manager asks for a memo on a borrower. The agent reads the borrower file, consults the complete Commercial Credit Policy supplied in its system prompt, computes the policy ratios by running Python in a sandbox, and returns a structured memo with a recommendation.
 
 ## How it works
 
 ```
 "Draft the credit memo for Borealis Freight (B003)"
         │
+  policy         ──►  complete definitions, limits and decision rules in the prompt
   get_borrower   ──►  the borrower file, with its statements staged in the workspace
   execute        ──►  Python in the workspace: DSCR, leverage, current ratio
-  search_policy  ──►  limits and exception rules
         │
         ▼
   CreditMemo  ──►  returned to the caller and filed as output/memo.json
 ```
 
-The agent has one prompt, two tools and one output schema. All three are in [`src/credit_memo/agent.py`](src/credit_memo/agent.py), which is the place to start reading.
+The agent has one prompt and one output schema in [`src/credit_memo/agent.py`](src/credit_memo/agent.py), which is the place to start reading. Its borrower tool is in `tools.py`; workspace tools include `execute`.
 
 A few things to know before you read the code:
 
@@ -31,7 +31,7 @@ A few things to know before you read the code:
 | Path | What it holds |
 |---|---|
 | `src/credit_memo/agent.py` | The memo schema, the prompt and the agent. |
-| `src/credit_memo/tools.py` | The two tools: `get_borrower` and `search_policy`. |
+| `src/credit_memo/tools.py` | The `get_borrower` tool. |
 | `src/credit_memo/workspace.py` | The workspace: one sandbox per conversation. |
 | `src/credit_memo/records.py` | Borrower files, statements and the policy, read from `data/`. |
 | `src/credit_memo/sandbox/` | The image: `Dockerfile`, `creditlib.py`, its tests and `VERSION`. |

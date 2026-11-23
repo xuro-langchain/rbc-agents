@@ -3,8 +3,11 @@ import importlib.util
 import json
 import pathlib
 
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain_core.messages import AIMessage, SystemMessage
+
 from credit_memo import records
-from credit_memo.agent import CreditMemo, FileMemo
+from credit_memo.agent import CreditMemo, FileMemo, build_agent
 from credit_memo.tools import make_tools
 from credit_memo.workspace import LocalWorkspace, Workspace
 
@@ -30,9 +33,26 @@ def test_get_borrower_stages_the_statements(tmp_path):
     assert borrower["legal_name"] and pathlib.Path(borrower["statements_file"]).exists()
 
 
-def test_policy_search_finds_the_coverage_definition():
-    search_policy = make_tools(Workspace())[1]
-    assert "§2.1" in search_policy.invoke({"query": "debt service coverage ratio minimum"})
+def test_complete_policy_is_available_before_any_tool_call(tmp_path, monkeypatch):
+    policy = (ROOT / "data/credit_policy.md").read_text()
+    (tmp_path / "credit_policy.md").write_text(policy + "\nCurrent policy revision.\n")
+    monkeypatch.setattr(records, "DATA", tmp_path)
+    requests = []
+
+    class PolicyModel(GenericFakeChatModel):
+        def bind_tools(self, tools, **kwargs):
+            return self
+
+        def _generate(self, messages, **kwargs):
+            requests.append(messages)
+            return super()._generate(messages, **kwargs)
+
+    model = PolicyModel(messages=iter([AIMessage(content="Ready to prepare the memo.")]))
+    monkeypatch.setattr("credit_memo.agent.build_model", lambda: model)
+    agent = build_agent(Workspace())
+    agent.invoke({"messages": [("user", "What policy will you use?")]})
+    system = next(message.content for message in requests[0] if isinstance(message, SystemMessage))
+    assert (policy + "\nCurrent policy revision.\n") in system
 
 
 def test_load_latest_agrees_with_the_reference_memos():
