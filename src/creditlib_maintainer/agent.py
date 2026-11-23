@@ -3,10 +3,13 @@
 The agent gets one issue. It works in the library's folder with file tools and a
 shell: it reproduces the issue, changes the library, and runs the tests.
 
+
+
 You cannot grade this agent from its answer. Many patches are correct, and a
 confident summary can describe a patch that does not work. The Harbor suite in
 harbor/tasks/maintenance grades the library as the agent left it, with tests
 that the agent never sees.
+When the agent says that it is done, a reviewer grades the work (refer to review.py).
 """
 import os
 import shutil
@@ -15,6 +18,8 @@ import subprocess
 from credit_memo.model import build_model
 from deepagents import create_deep_agent
 from deepagents.backends import LocalShellBackend
+
+from creditlib_maintainer.review import review_middleware
 
 PROMPT = """You maintain creditlib, a small Python library that credit analysts use to read \
 borrowers' financial statements. The library is creditlib.py in the working directory. \
@@ -67,5 +72,6 @@ def make_graph(config: dict):
     backend = LocalShellBackend(root_dir=directory, virtual_mode=False, timeout=120,
                                 env={"PATH": "/usr/local/bin:/usr/bin:/bin"})
     agent = create_deep_agent(model=build_model(), system_prompt=PROMPT, backend=backend,
+                              middleware=review_middleware(directory, build_model()),
                               name="creditlib-maintainer")
     return agent.with_config(metadata=trace_metadata(directory))
