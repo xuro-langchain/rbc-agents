@@ -30,6 +30,11 @@ def test_get_borrower_stages_the_statements(tmp_path):
     assert borrower["legal_name"] and pathlib.Path(borrower["statements_file"]).exists()
 
 
+def test_policy_search_finds_the_coverage_definition():
+    search_policy = make_tools(Workspace())[1]
+    assert "§2.1" in search_policy.invoke({"query": "debt service coverage ratio minimum"})
+
+
 def test_load_latest_agrees_with_the_reference_memos():
     for memo in json.loads((ROOT / "evals/reference_memos.json").read_text()):
         year = creditlib().load_latest(records.statement_path(memo["borrower_id"]))
