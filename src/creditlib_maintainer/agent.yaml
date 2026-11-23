@@ -1,0 +1,3 @@
+# What the certification gate reads for this agent. Its registration is in the platform repository.
+# There is no entrypoint and no dataset here: the gate certifies this agent on its Harbor suite.
+agent: creditlib-maintainer

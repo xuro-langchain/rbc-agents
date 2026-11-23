@@ -1,0 +1,1250 @@
+[
+  {
+    "borrower_id": "B001",
+    "legal_name": "Laurentian Plastics Ltd.",
+    "sector": "manufacturing",
+    "business_number": "84125 7040 RC0001",
+    "city": "Ottawa ON",
+    "years_in_business": 24,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Sophie Singh",
+        "title": "President",
+        "age": 35,
+        "marital_status": "widowed",
+        "home_address": "683 King St, Ottawa ON",
+        "personal_tax_id": "321-852-471"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 5900000.0,
+      "term_years": 7,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B002",
+    "legal_name": "Cedar Outfitters Ltd.",
+    "sector": "retail",
+    "business_number": "25649 9077 RC0001",
+    "city": "Calgary AB",
+    "years_in_business": 27,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Ines Roy",
+        "title": "President",
+        "age": 68,
+        "marital_status": "divorced",
+        "home_address": "572 King St, Surrey BC",
+        "personal_tax_id": "253-209-734"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 1300000.0,
+      "term_years": 7,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B003",
+    "legal_name": "Northgate Logistics Ltd.",
+    "sector": "transportation",
+    "business_number": "82920 9666 RC0001",
+    "city": "Laval QC",
+    "years_in_business": 40,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Liam Bouchard",
+        "title": "President",
+        "age": 65,
+        "marital_status": "single",
+        "home_address": "783 Bay St, Surrey BC",
+        "personal_tax_id": "321-193-205"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 5000000.0,
+      "term_years": 5,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B004",
+    "legal_name": "Fraser Accounting Partners Ltd.",
+    "sector": "professional_services",
+    "business_number": "66420 5069 RC0001",
+    "city": "Laval QC",
+    "years_in_business": 11,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Ana MacDonald",
+        "title": "President",
+        "age": 35,
+        "marital_status": "married",
+        "home_address": "656 King St, Halifax NS",
+        "personal_tax_id": "672-846-955"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 3600000.0,
+      "term_years": 7,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B005",
+    "legal_name": "Muskoka Food Distributors Ltd.",
+    "sector": "wholesale",
+    "business_number": "75248 7182 RC0001",
+    "city": "Toronto ON",
+    "years_in_business": 35,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Ines Gagnon",
+        "title": "President",
+        "age": 72,
+        "marital_status": "widowed",
+        "home_address": "281 Elm St, Calgary AB",
+        "personal_tax_id": "997-163-984"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 2800000.0,
+      "term_years": 7,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B006",
+    "legal_name": "Prairie Plastics Ltd.",
+    "sector": "manufacturing",
+    "business_number": "42453 8692 RC0001",
+    "city": "Toronto ON",
+    "years_in_business": 32,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Jean-Luc Kowalski",
+        "title": "President",
+        "age": 71,
+        "marital_status": "divorced",
+        "home_address": "17 Elm St, Surrey BC",
+        "personal_tax_id": "901-971-213"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 2000000.0,
+      "term_years": 5,
+      "purpose": "working capital"
+    }
+  },
+  {
+    "borrower_id": "B007",
+    "legal_name": "Algonquin Hotels Ltd.",
+    "sector": "hospitality",
+    "business_number": "55944 2515 RC0001",
+    "city": "Laval QC",
+    "years_in_business": 19,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Wei Singh",
+        "title": "President",
+        "age": 43,
+        "marital_status": "married",
+        "home_address": "627 Oak St, Mississauga ON",
+        "personal_tax_id": "434-130-237"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 5800000.0,
+      "term_years": 5,
+      "purpose": "working capital"
+    }
+  },
+  {
+    "borrower_id": "B008",
+    "legal_name": "Granite Pharmacy Group Ltd.",
+    "sector": "retail",
+    "business_number": "66016 8741 RC0001",
+    "city": "Laval QC",
+    "years_in_business": 43,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Ines Gagnon",
+        "title": "President",
+        "age": 40,
+        "marital_status": "single",
+        "home_address": "333 Bay St, Winnipeg MB",
+        "personal_tax_id": "159-141-423"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 2500000.0,
+      "term_years": 5,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B009",
+    "legal_name": "Tidewater Industrial Wholesale Ltd.",
+    "sector": "wholesale",
+    "business_number": "88951 2041 RC0001",
+    "city": "Ottawa ON",
+    "years_in_business": 38,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Daniel Singh",
+        "title": "President",
+        "age": 42,
+        "marital_status": "divorced",
+        "home_address": "409 Rue Principale St, Surrey BC",
+        "personal_tax_id": "836-272-247"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 3500000.0,
+      "term_years": 3,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B010",
+    "legal_name": "Kestrel Logistics Ltd.",
+    "sector": "transportation",
+    "business_number": "24523 2299 RC0001",
+    "city": "Mississauga ON",
+    "years_in_business": 8,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Gurpreet Kim",
+        "title": "President",
+        "age": 64,
+        "marital_status": "single",
+        "home_address": "74 King St, Mississauga ON",
+        "personal_tax_id": "813-417-356"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 3100000.0,
+      "term_years": 7,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B011",
+    "legal_name": "Aurora Concrete Ltd.",
+    "sector": "construction",
+    "business_number": "11831 6797 RC0001",
+    "city": "Ottawa ON",
+    "years_in_business": 38,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Raj Singh",
+        "title": "President",
+        "age": 53,
+        "marital_status": "divorced",
+        "home_address": "827 Elm St, Toronto ON",
+        "personal_tax_id": "242-249-915"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 5500000.0,
+      "term_years": 5,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B012",
+    "legal_name": "Rideau Grain Co-op Ltd.",
+    "sector": "agriculture",
+    "business_number": "86588 3091 RC0001",
+    "city": "Mississauga ON",
+    "years_in_business": 38,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Wei Silva",
+        "title": "President",
+        "age": 51,
+        "marital_status": "single",
+        "home_address": "869 Elm St, Surrey BC",
+        "personal_tax_id": "772-714-201"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 2500000.0,
+      "term_years": 3,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B013",
+    "legal_name": "Okanagan Plastics Ltd.",
+    "sector": "manufacturing",
+    "business_number": "98270 6533 RC0001",
+    "city": "Surrey BC",
+    "years_in_business": 11,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Daniel Bouchard",
+        "title": "President",
+        "age": 58,
+        "marital_status": "married",
+        "home_address": "176 Rue Principale St, Halifax NS",
+        "personal_tax_id": "856-311-575"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 5500000.0,
+      "term_years": 3,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B014",
+    "legal_name": "Bluewater Pharmacy Group Ltd.",
+    "sector": "retail",
+    "business_number": "93353 9387 RC0001",
+    "city": "Winnipeg MB",
+    "years_in_business": 17,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Priya Lam",
+        "title": "President",
+        "age": 56,
+        "marital_status": "widowed",
+        "home_address": "140 Oak St, Surrey BC",
+        "personal_tax_id": "635-656-711"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 2000000.0,
+      "term_years": 7,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B015",
+    "legal_name": "Ironwood Hotels Ltd.",
+    "sector": "hospitality",
+    "business_number": "29417 9057 RC0001",
+    "city": "Halifax NS",
+    "years_in_business": 32,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Tara Chen",
+        "title": "President",
+        "age": 41,
+        "marital_status": "widowed",
+        "home_address": "272 King St, Calgary AB",
+        "personal_tax_id": "803-276-650"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 2500000.0,
+      "term_years": 3,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B016",
+    "legal_name": "Chinook Industrial Wholesale Ltd.",
+    "sector": "wholesale",
+    "business_number": "95790 3668 RC0001",
+    "city": "Toronto ON",
+    "years_in_business": 35,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Tara Haddad",
+        "title": "President",
+        "age": 57,
+        "marital_status": "divorced",
+        "home_address": "932 Oak St, Ottawa ON",
+        "personal_tax_id": "388-616-137"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 2700000.0,
+      "term_years": 7,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B017",
+    "legal_name": "Saguenay Builders Ltd.",
+    "sector": "construction",
+    "business_number": "25178 4367 RC0001",
+    "city": "Winnipeg MB",
+    "years_in_business": 6,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Fatima Murray",
+        "title": "President",
+        "age": 42,
+        "marital_status": "divorced",
+        "home_address": "186 Oak St, Winnipeg MB",
+        "personal_tax_id": "531-908-305"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 1200000.0,
+      "term_years": 7,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B018",
+    "legal_name": "Maple Ridge Farms Ltd.",
+    "sector": "agriculture",
+    "business_number": "17946 3177 RC0001",
+    "city": "Toronto ON",
+    "years_in_business": 12,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Connor Lam",
+        "title": "President",
+        "age": 64,
+        "marital_status": "widowed",
+        "home_address": "600 Bay St, Mississauga ON",
+        "personal_tax_id": "986-329-376"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 1600000.0,
+      "term_years": 3,
+      "purpose": "working capital"
+    }
+  },
+  {
+    "borrower_id": "B019",
+    "legal_name": "Coastline Builders Ltd.",
+    "sector": "construction",
+    "business_number": "51240 6118 RC0001",
+    "city": "Surrey BC",
+    "years_in_business": 20,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Daniel Patel",
+        "title": "President",
+        "age": 55,
+        "marital_status": "single",
+        "home_address": "508 Rue Principale St, Mississauga ON",
+        "personal_tax_id": "308-913-393"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 1800000.0,
+      "term_years": 3,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B020",
+    "legal_name": "Borealis Farms Ltd.",
+    "sector": "agriculture",
+    "business_number": "43956 3704 RC0001",
+    "city": "Calgary AB",
+    "years_in_business": 27,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Daniel Patel",
+        "title": "President",
+        "age": 67,
+        "marital_status": "single",
+        "home_address": "556 Bay St, Toronto ON",
+        "personal_tax_id": "822-863-631"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 5200000.0,
+      "term_years": 7,
+      "purpose": "working capital"
+    }
+  },
+  {
+    "borrower_id": "B021",
+    "legal_name": "Laurentian Civil Contractors Ltd.",
+    "sector": "construction",
+    "business_number": "83108 7854 RC0001",
+    "city": "Halifax NS",
+    "years_in_business": 11,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Mateo Côté",
+        "title": "President",
+        "age": 72,
+        "marital_status": "divorced",
+        "home_address": "86 Elm St, Saskatoon SK",
+        "personal_tax_id": "456-759-914"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 5200000.0,
+      "term_years": 3,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B022",
+    "legal_name": "Prairie Home & Garden Ltd.",
+    "sector": "retail",
+    "business_number": "50172 5466 RC0001",
+    "city": "Mississauga ON",
+    "years_in_business": 26,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Gurpreet O'Brien",
+        "title": "President",
+        "age": 37,
+        "marital_status": "widowed",
+        "home_address": "141 Oak St, Calgary AB",
+        "personal_tax_id": "572-253-817"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 3200000.0,
+      "term_years": 3,
+      "purpose": "working capital"
+    }
+  },
+  {
+    "borrower_id": "B023",
+    "legal_name": "Northgate Precision Parts Ltd.",
+    "sector": "manufacturing",
+    "business_number": "61018 6115 RC0001",
+    "city": "Ottawa ON",
+    "years_in_business": 28,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Amira Roy",
+        "title": "President",
+        "age": 65,
+        "marital_status": "single",
+        "home_address": "31 Bay St, Laval QC",
+        "personal_tax_id": "594-845-450"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 1900000.0,
+      "term_years": 5,
+      "purpose": "working capital"
+    }
+  },
+  {
+    "borrower_id": "B024",
+    "legal_name": "Fraser Restaurant Group Ltd.",
+    "sector": "hospitality",
+    "business_number": "87490 5958 RC0001",
+    "city": "Halifax NS",
+    "years_in_business": 13,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Mateo Kowalski",
+        "title": "President",
+        "age": 34,
+        "marital_status": "married",
+        "home_address": "252 Oak St, Toronto ON",
+        "personal_tax_id": "252-753-707"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 3600000.0,
+      "term_years": 5,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B025",
+    "legal_name": "Muskoka Fabrication Ltd.",
+    "sector": "manufacturing",
+    "business_number": "79688 6335 RC0001",
+    "city": "Halifax NS",
+    "years_in_business": 14,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Connor MacDonald",
+        "title": "President",
+        "age": 64,
+        "marital_status": "single",
+        "home_address": "965 Oak St, Halifax NS",
+        "personal_tax_id": "301-580-732"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 5100000.0,
+      "term_years": 5,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B026",
+    "legal_name": "Tidewater Outfitters Ltd.",
+    "sector": "retail",
+    "business_number": "76696 8477 RC0001",
+    "city": "Calgary AB",
+    "years_in_business": 18,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Gurpreet Kim",
+        "title": "President",
+        "age": 44,
+        "marital_status": "married",
+        "home_address": "677 Elm St, Kelowna BC",
+        "personal_tax_id": "467-224-486"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 1800000.0,
+      "term_years": 5,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B027",
+    "legal_name": "Algonquin Supply Co. Ltd.",
+    "sector": "wholesale",
+    "business_number": "51195 4019 RC0001",
+    "city": "Ottawa ON",
+    "years_in_business": 15,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Mei Tremblay",
+        "title": "President",
+        "age": 48,
+        "marital_status": "divorced",
+        "home_address": "431 Elm St, Mississauga ON",
+        "personal_tax_id": "648-612-570"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 2200000.0,
+      "term_years": 3,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B028",
+    "legal_name": "Granite Freight Ltd.",
+    "sector": "transportation",
+    "business_number": "23718 3461 RC0001",
+    "city": "Halifax NS",
+    "years_in_business": 44,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Ines Kowalski",
+        "title": "President",
+        "age": 55,
+        "marital_status": "divorced",
+        "home_address": "291 Bay St, Saskatoon SK",
+        "personal_tax_id": "146-156-335"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 2300000.0,
+      "term_years": 3,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B029",
+    "legal_name": "Tidewater Civil Contractors Ltd.",
+    "sector": "construction",
+    "business_number": "47270 1327 RC0001",
+    "city": "Calgary AB",
+    "years_in_business": 23,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Tara Singh",
+        "title": "President",
+        "age": 54,
+        "marital_status": "widowed",
+        "home_address": "982 Rue Principale St, Kelowna BC",
+        "personal_tax_id": "521-448-338"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 5400000.0,
+      "term_years": 3,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B030",
+    "legal_name": "Kestrel Hotels Ltd.",
+    "sector": "hospitality",
+    "business_number": "59089 1245 RC0001",
+    "city": "Halifax NS",
+    "years_in_business": 15,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Hélène Côté",
+        "title": "President",
+        "age": 43,
+        "marital_status": "divorced",
+        "home_address": "79 Elm St, Surrey BC",
+        "personal_tax_id": "214-465-387"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 4600000.0,
+      "term_years": 5,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B031",
+    "legal_name": "Aurora Grain Co-op Ltd.",
+    "sector": "agriculture",
+    "business_number": "22571 1737 RC0001",
+    "city": "Surrey BC",
+    "years_in_business": 34,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Sophie Côté",
+        "title": "President",
+        "age": 57,
+        "marital_status": "widowed",
+        "home_address": "888 Oak St, Kelowna BC",
+        "personal_tax_id": "285-141-235"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 1400000.0,
+      "term_years": 5,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B032",
+    "legal_name": "Rideau Fabrication Ltd.",
+    "sector": "manufacturing",
+    "business_number": "95404 5593 RC0001",
+    "city": "Calgary AB",
+    "years_in_business": 43,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Fatima Lam",
+        "title": "President",
+        "age": 68,
+        "marital_status": "married",
+        "home_address": "755 Oak St, Mississauga ON",
+        "personal_tax_id": "981-231-217"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 3300000.0,
+      "term_years": 7,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B033",
+    "legal_name": "Okanagan Pharmacy Group Ltd.",
+    "sector": "retail",
+    "business_number": "35010 6637 RC0001",
+    "city": "Mississauga ON",
+    "years_in_business": 33,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Kwame O'Brien",
+        "title": "President",
+        "age": 44,
+        "marital_status": "widowed",
+        "home_address": "743 King St, Laval QC",
+        "personal_tax_id": "625-316-652"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 1600000.0,
+      "term_years": 3,
+      "purpose": "working capital"
+    }
+  },
+  {
+    "borrower_id": "B034",
+    "legal_name": "Bluewater Accounting Partners Ltd.",
+    "sector": "professional_services",
+    "business_number": "32386 8798 RC0001",
+    "city": "Calgary AB",
+    "years_in_business": 35,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Raj Tremblay",
+        "title": "President",
+        "age": 38,
+        "marital_status": "single",
+        "home_address": "686 King St, Winnipeg MB",
+        "personal_tax_id": "904-796-738"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 900000.0,
+      "term_years": 5,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B035",
+    "legal_name": "Ironwood Food Distributors Ltd.",
+    "sector": "wholesale",
+    "business_number": "79407 2382 RC0001",
+    "city": "Mississauga ON",
+    "years_in_business": 39,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Liam Patel",
+        "title": "President",
+        "age": 44,
+        "marital_status": "widowed",
+        "home_address": "256 Elm St, Calgary AB",
+        "personal_tax_id": "820-828-845"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 1200000.0,
+      "term_years": 5,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B036",
+    "legal_name": "Chinook Precision Parts Ltd.",
+    "sector": "manufacturing",
+    "business_number": "53287 9484 RC0001",
+    "city": "Surrey BC",
+    "years_in_business": 37,
+    "statements_source": "client_upload",
+    "owners": [
+      {
+        "name": "Wei Roy",
+        "title": "President",
+        "age": 39,
+        "marital_status": "widowed",
+        "home_address": "229 Elm St, Laval QC",
+        "personal_tax_id": "275-899-865"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 3100000.0,
+      "term_years": 3,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B037",
+    "legal_name": "Saguenay Fabrication Ltd.",
+    "sector": "manufacturing",
+    "business_number": "10356 2625 RC0001",
+    "city": "Toronto ON",
+    "years_in_business": 7,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Ana Fernandes",
+        "title": "President",
+        "age": 70,
+        "marital_status": "divorced",
+        "home_address": "946 Bay St, Calgary AB",
+        "personal_tax_id": "363-127-579"
+      }
+    ],
+    "relationship_notes": "Founder is 70 and recently widowed; children are not involved in the business.",
+    "request": {
+      "type": "renewal",
+      "amount": 3800000.0,
+      "term_years": 3,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B038",
+    "legal_name": "Maple Ridge Pharmacy Group Ltd.",
+    "sector": "retail",
+    "business_number": "84647 5107 RC0001",
+    "city": "Mississauga ON",
+    "years_in_business": 41,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Mateo Tremblay",
+        "title": "President",
+        "age": 68,
+        "marital_status": "divorced",
+        "home_address": "334 Elm St, Kelowna BC",
+        "personal_tax_id": "372-272-508"
+      }
+    ],
+    "relationship_notes": "Owner is 68, single, and has mentioned retiring within a few years.",
+    "request": {
+      "type": "new",
+      "amount": 900000.0,
+      "term_years": 3,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B039",
+    "legal_name": "Coastline Hotels Ltd.",
+    "sector": "hospitality",
+    "business_number": "62557 3385 RC0001",
+    "city": "Halifax NS",
+    "years_in_business": 38,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Amira Gagnon",
+        "title": "President",
+        "age": 72,
+        "marital_status": "single",
+        "home_address": "752 King St, Mississauga ON",
+        "personal_tax_id": "323-799-233"
+      }
+    ],
+    "relationship_notes": "Principal is 72 and is expecting her second child this spring.",
+    "request": {
+      "type": "renewal",
+      "amount": 4300000.0,
+      "term_years": 5,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B040",
+    "legal_name": "Borealis Industrial Wholesale Ltd.",
+    "sector": "wholesale",
+    "business_number": "66068 8312 RC0001",
+    "city": "Kelowna BC",
+    "years_in_business": 45,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Connor Murray",
+        "title": "President",
+        "age": 70,
+        "marital_status": "married",
+        "home_address": "607 Bay St, Halifax NS",
+        "personal_tax_id": "873-694-499"
+      }
+    ],
+    "relationship_notes": "Owner, 70, is a recent immigrant who expanded the business quickly.",
+    "request": {
+      "type": "new",
+      "amount": 2800000.0,
+      "term_years": 5,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B041",
+    "legal_name": "Laurentian Precision Parts Ltd.",
+    "sector": "manufacturing",
+    "business_number": "53078 9088 RC0001",
+    "city": "Ottawa ON",
+    "years_in_business": 7,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Wei Tremblay",
+        "title": "President",
+        "age": 36,
+        "marital_status": "widowed",
+        "home_address": "266 Oak St, Laval QC",
+        "personal_tax_id": "256-637-735"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 4900000.0,
+      "term_years": 5,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B042",
+    "legal_name": "Cedar Food Distributors Ltd.",
+    "sector": "wholesale",
+    "business_number": "81663 5826 RC0001",
+    "city": "Toronto ON",
+    "years_in_business": 36,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Omar Kowalski",
+        "title": "President",
+        "age": 69,
+        "marital_status": "divorced",
+        "home_address": "270 King St, Mississauga ON",
+        "personal_tax_id": "545-453-630"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 5100000.0,
+      "term_years": 5,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B043",
+    "legal_name": "Northgate Home & Garden Ltd.",
+    "sector": "retail",
+    "business_number": "13483 5938 RC0001",
+    "city": "Calgary AB",
+    "years_in_business": 24,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Jean-Luc Kim",
+        "title": "President",
+        "age": 72,
+        "marital_status": "widowed",
+        "home_address": "328 Oak St, Laval QC",
+        "personal_tax_id": "672-133-861"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 500000.0,
+      "term_years": 3,
+      "purpose": "refinance"
+    }
+  },
+  {
+    "borrower_id": "B044",
+    "legal_name": "Fraser Precision Parts Ltd.",
+    "sector": "manufacturing",
+    "business_number": "42649 9261 RC0001",
+    "city": "Kelowna BC",
+    "years_in_business": 25,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Priya Bouchard",
+        "title": "President",
+        "age": 37,
+        "marital_status": "widowed",
+        "home_address": "477 Rue Principale St, Mississauga ON",
+        "personal_tax_id": "785-128-627"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 2700000.0,
+      "term_years": 7,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B045",
+    "legal_name": "Muskoka Hotels Ltd.",
+    "sector": "hospitality",
+    "business_number": "98324 2775 RC0001",
+    "city": "Saskatoon SK",
+    "years_in_business": 32,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Yuki Chen",
+        "title": "President",
+        "age": 35,
+        "marital_status": "married",
+        "home_address": "518 Rue Principale St, Calgary AB",
+        "personal_tax_id": "615-807-955"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 700000.0,
+      "term_years": 3,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B046",
+    "legal_name": "Prairie Restaurant Group Ltd.",
+    "sector": "hospitality",
+    "business_number": "55789 6985 RC0001",
+    "city": "Mississauga ON",
+    "years_in_business": 30,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Yuki Gagnon",
+        "title": "President",
+        "age": 68,
+        "marital_status": "widowed",
+        "home_address": "90 Rue Principale St, Mississauga ON",
+        "personal_tax_id": "156-629-453"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 5800000.0,
+      "term_years": 7,
+      "purpose": "expansion"
+    }
+  },
+  {
+    "borrower_id": "B047",
+    "legal_name": "Algonquin Freight Ltd.",
+    "sector": "transportation",
+    "business_number": "69708 1283 RC0001",
+    "city": "Laval QC",
+    "years_in_business": 18,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Hélène Chen",
+        "title": "President",
+        "age": 48,
+        "marital_status": "widowed",
+        "home_address": "55 Rue Principale St, Ottawa ON",
+        "personal_tax_id": "272-404-715"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "renewal",
+      "amount": 5500000.0,
+      "term_years": 7,
+      "purpose": "equipment"
+    }
+  },
+  {
+    "borrower_id": "B048",
+    "legal_name": "Granite Accounting Partners Ltd.",
+    "sector": "professional_services",
+    "business_number": "96537 6724 RC0001",
+    "city": "Kelowna BC",
+    "years_in_business": 14,
+    "statements_source": "core_banking",
+    "owners": [
+      {
+        "name": "Kwame Roy",
+        "title": "President",
+        "age": 34,
+        "marital_status": "single",
+        "home_address": "320 Bay St, Surrey BC",
+        "personal_tax_id": "534-384-543"
+      }
+    ],
+    "relationship_notes": "Long-standing client; all covenants met on existing facilities.",
+    "request": {
+      "type": "new",
+      "amount": 3500000.0,
+      "term_years": 3,
+      "purpose": "refinance"
+    }
+  }
+]

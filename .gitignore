@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.pem
+*.key
+credentials.json
+evidence.json
+evidence.md
+.env.server

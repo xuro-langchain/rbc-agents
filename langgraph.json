@@ -1,0 +1,6 @@
+{
+  "dependencies": ["."],
+  "graphs": {"credit_memo": "./src/credit_memo/agent.py:make_graph"},
+  "python_version": "3.12",
+  "env": ".env.server"
+}
