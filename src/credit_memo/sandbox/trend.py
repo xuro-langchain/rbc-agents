@@ -1,5 +1,5 @@
 """Year-over-year figures for the analysts' trend tables. It reads the same statement files as creditlib."""
-from creditlib import read_statements
+from creditlib import cagr, read_statements
 
 
 def growth(path, line_item):

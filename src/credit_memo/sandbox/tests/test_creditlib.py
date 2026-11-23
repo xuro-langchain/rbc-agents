@@ -2,6 +2,7 @@
 import pandas as pd
 
 import creditlib
+import trend
 
 LINES = {"revenue": [1200.0, 1100.0, 1000.0], "total_debt": [300.0, 320.0, 350.0]}
 
@@ -27,3 +28,10 @@ def test_reads_a_client_upload(tmp_path):
 def test_latest_year_of_a_core_banking_export(tmp_path):
     latest = creditlib.load_latest(statement(tmp_path / "B001.csv"))
     assert latest == {"fiscal_year": 2025, "revenue": 1200.0, "total_debt": 300.0}
+
+
+def test_cagr_from_oldest_year_to_latest(tmp_path):
+    path = tmp_path / "five_year.csv"
+    pd.DataFrame({"line_item": ["revenue"], "FY2025": [200.0], "FY2024": [180.0],
+                  "FY2023": [160.0], "FY2022": [140.0], "FY2021": [100.0]}).to_csv(path, index=False)
+    assert trend.cagr(path, "revenue") == 0.1892
