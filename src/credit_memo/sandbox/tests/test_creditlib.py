@@ -47,6 +47,13 @@ def test_policy_ratios_for_latest_year(tmp_path):
     }
 
 
+def test_latest_normalizes_line_item_spaces_and_case(tmp_path):
+    path = tmp_path / "B030.csv"
+    pd.DataFrame({"line_item": [" revenue ", " TOTAL_DEBT"], "FY2025": [1200, 300]}).to_csv(
+        path, index=False
+    )
+
+
 def test_latest_year_of_a_bom_prefixed_core_banking_export(tmp_path):
     path = tmp_path / "B001.csv"
     path.write_text("\n\ufeffline_item,FY2025,FY2024\nrevenue,1200,1100\ntotal_debt,300,320\n")
