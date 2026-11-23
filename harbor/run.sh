@@ -21,7 +21,7 @@ version=$(cat src/credit_memo/sandbox/VERSION)
 # Harbor builds nothing.
 case $suite in
   maintenance) agent=creditlib-maintainer graph=creditlib_maintainer config=langgraph.maintainer.json
-               image=creditlib-dev-$version ;;
+               image=creditlib-suite-$(cat harbor/environments/creditlib/VERSION) ;;
   *)           agent=credit-memo graph=credit_memo config=langgraph.json
                image=credit-analytics-$version ;;
 esac
