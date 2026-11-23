@@ -1,6 +1,5 @@
 """Statement files with a restated year fail to load. The agent never sees these tests."""
 import pandas as pd
-import pytest
 
 import creditlib
 import trend

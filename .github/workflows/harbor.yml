@@ -32,9 +32,10 @@ jobs:
           for suite in $suites; do
             [ -d "harbor/tasks/$suite" ] || continue
             export HARBOR_JOBS="$RUNNER_TEMP/harbor-$suite"
-            harbor/run.sh "$suite" || true
+            harbor/run.sh "$suite" || true   # A failed trial must still get its report.
             { echo "### Harbor suite \`$suite\`"; echo; python3 harbor/report.py "$HARBOR_JOBS"; echo; } >> harbor.md
           done
+          [ -f harbor.md ] || echo "This pull request changes no suite that still exists. Nothing ran." > harbor.md
           cat harbor.md >> "$GITHUB_STEP_SUMMARY"
       - uses: marocchino/sticky-pull-request-comment@v2
         with: {header: harbor, path: harbor.md}

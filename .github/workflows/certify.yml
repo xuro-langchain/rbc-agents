@@ -1,5 +1,5 @@
 # The platform's gate certifies each change, for each of the two agents in this repository.
-# A certified main branch deploys to the agent's Staging environment and then to Production.
+# A newly certified main branch deploys to the agent's Staging environment and then to Production.
 name: certify
 
 on:
@@ -26,6 +26,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Run the tests
         run: uv run pytest -q
+      - name: Run the library's tests
+        # The tests import the library from the folder that they run in, which `python -m` puts on the path.
+        run: cd src/credit_memo/sandbox && uv run python -m pytest -q
       - name: Build the image if sandbox/VERSION is new
         run: uv run python scripts/build_image.py
 
@@ -34,34 +37,19 @@ jobs:
     uses: xuro-langchain/rbc-pantheon-platform/.github/workflows/certify.yml@v1
     secrets: inherit
 
-  # The coding agent shares this repository. It is certified on its Harbor suite, when a change touches it.
-  changes:
-    runs-on: ubuntu-latest
-    outputs:
-      maintainer: ${{ steps.diff.outputs.maintainer }}
-    steps:
-      - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
-      - id: diff
-        run: |
-          base=${{ github.event.pull_request.base.sha || github.event.before }}
-          touched=false
-          if git cat-file -e "$base" 2>/dev/null; then
-            git diff --quiet "$base" HEAD -- src/creditlib_maintainer harbor/tasks/maintenance || touched=true
-          fi
-          echo "maintainer=$touched" >> "$GITHUB_OUTPUT"
-
+  # The coding agent shares this repository. It is certified on its Harbor suite.
+  # The gate decides if a change can affect the agent. If it cannot, the gate carries the last certification forward.
   certify-maintainer:
-    needs: [test, changes]
-    if: needs.changes.outputs.maintainer == 'true'
+    needs: test
     uses: xuro-langchain/rbc-pantheon-platform/.github/workflows/certify.yml@v1
     with: {agent-file: src/creditlib_maintainer/agent.yaml}
     secrets: inherit
 
   staging:
     needs: certify
-    # Deploy only when the gate did a full run. A change that cannot affect behaviour deploys nothing.
-    if: github.ref == 'refs/heads/main' && needs.certify.outputs.evidence == 'full run'
+    # Deploy when the gate reports a new certification for main. This includes a change that was certified
+    # on its pull request. A change that cannot affect behaviour deploys nothing.
+    if: github.ref == 'refs/heads/main' && needs.certify.outputs.newly_certified == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

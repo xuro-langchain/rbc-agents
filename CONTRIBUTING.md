@@ -31,12 +31,14 @@ Put your name on everything you create, so two people never collide.
 
 ## What CI does on your pull request
 
+CI runs the tests and then the gate for each of the two agents on every pull request. Each gate decides if your change can affect its agent.
+
 | If your pull request changes | CI | You get |
 |---|---|---|
-| `harbor/tasks/<your-name>/` | Runs your suite, one sandbox per trial. | A comment with a row per task, and a LangSmith experiment. |
-| The agent's code, prompt, tools, data or evals | Runs the gate as a full certification run. | A comment with the decision and each check. |
-| The coding agent, under `src/creditlib_maintainer/` | Runs the gate for `creditlib-maintainer`: its Harbor suite, two trials for each task. | A comment with the decision and each of the verifier's checks. |
-| Only docs or tests | Runs the gate, which carries the last certification forward. | A comment in about 20 seconds. |
+| `harbor/tasks/<your-name>/` | Runs your suite, one sandbox per trial. | A comment with a row per trial, and a LangSmith experiment. |
+| The agent's code, prompt, tools, data or evals | Runs the gate for `credit-memo` as a full certification run. | A comment with the decision and each check. |
+| The coding agent, under `src/creditlib_maintainer/` | Runs the gate for `creditlib-maintainer` as a full run: its Harbor suite, two trials for each task. | A comment with the decision and each of the verifier's checks. |
+| Only docs or tests | Runs both gates. Each gate carries the last certification forward. | A comment from each gate in about 20 seconds. |
 
 ## Add a Harbor task
 
