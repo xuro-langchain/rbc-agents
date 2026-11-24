@@ -15,7 +15,7 @@ agent=$(sed -n 's/^agent: *\([a-z0-9-]*\).*/\1/p' agent.yaml)
 # A setting that you did not set is not written, so the server uses the default in src/credit_memo/model.py.
 umask 077
 : > .env.server
-for setting in MODEL JUDGE_MODEL MODEL_REASONING_EFFORT ANTHROPIC_API_KEY ANTHROPIC_BASE_URL OPENAI_API_KEY OPENAI_BASE_URL; do
+for setting in MODEL MAINTAINER_MODEL JUDGE_MODEL MODEL_REASONING_EFFORT ANTHROPIC_API_KEY ANTHROPIC_BASE_URL OPENAI_API_KEY OPENAI_BASE_URL; do
   [ -z "${!setting:-}" ] || echo "$setting=${!setting}" >> .env.server
 done
 grep -q "_API_KEY=" .env.server || { echo "Set the API key of the model provider in .env. Refer to README.md." >&2; exit 1; }
