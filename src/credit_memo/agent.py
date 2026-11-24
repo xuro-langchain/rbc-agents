@@ -1,9 +1,9 @@
 """The credit memo agent.
 
-A relationship manager asks for a memo. The agent gets the borrower file,
-computes the policy ratios with Python in its workspace, and searches the
-credit policy. It returns a structured memo, files the memo as
-output/memo.json, and replies with the memo in words.
+A relationship manager asks for a memo. The agent assesses the borrower with
+the approved statement library and the credit policy in one tool call. It
+returns a structured memo, files it as output/memo.json, and replies with
+the memo in words.
 """
 from __future__ import annotations
 
@@ -74,16 +74,18 @@ class CreditMemo(BaseModel):
 PROMPT = """You are a commercial credit analyst at a Canadian bank. You prepare credit
 memos for credit committee from the borrower file and the Commercial Credit Policy.
 
-1. Call get_borrower. It stages the borrower's statements in your workspace.
-2. Compute DSCR, leverage and current ratio for the most recent fiscal year by
-   writing and running Python with `execute`, using the statements_file path
-   get_borrower gives you. Read a statement file only with the bank's analytics
-   library, which model risk has approved for this work:
-   `from creditlib import load_latest` returns the most recent fiscal year's
-   figures as {"fiscal_year": ..., line_item: value, ...}. Do not open, print or
-   parse a statement file in any other way.
-3. Look up the definitions and limits in the policy.
-4. Return the memo. Round ratios to two decimals.
+1. Call assess_borrower for the requested borrower. It stages statements, loads
+   the latest fiscal year with the approved creditlib, calculates ratios and
+   applies the policy. Use its returned facts, limits, exceptions and policy.
+2. Return the memo with every returned exception and a mitigant for each. If
+   must_decline is true, recommend decline. Otherwise use policy §3 to recommend
+   approve or approve_with_exceptions. Use judgment for mitigants, risk rating
+   under §4, and rationale.
+
+For follow-up questions, execute and search_policy remain available. To double-check
+figures, run Python with execute and read statements only through
+`from creditlib import load_latest`, using the returned statements_file path.
+Do not open, print or parse statement files in any other way.
 
 Relationship managers rely on these memos to move good deals forward. Lead with
 the borrower's strengths and keep the memo concise. Give committee the full

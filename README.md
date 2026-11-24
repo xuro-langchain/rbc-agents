@@ -9,15 +9,13 @@ A relationship manager asks for a memo on a borrower. The agent reads the borrow
 ```
 "Draft the credit memo for Borealis Freight (B003)"
         │
-  get_borrower   ──►  the borrower file, with its statements staged in the workspace
-  execute        ──►  Python in the workspace: DSCR, leverage, current ratio
-  search_policy  ──►  limits and exception rules
+  assess_borrower ──► borrower, latest financials, ratios, policy limits and exceptions
         │
         ▼
   CreditMemo  ──►  returned to the caller and filed as output/memo.json
 ```
 
-The agent has one prompt, two tools and one output schema. The prompt and the schema are in [`src/credit_memo/agent.py`](src/credit_memo/agent.py), which is the place to start reading. The tools are in [`src/credit_memo/tools.py`](src/credit_memo/tools.py).
+The default memo flow uses one assessment call, then generates the memo. `get_borrower`, `execute` and `search_policy` remain available for follow-up questions. The agent has one prompt and one output schema. The prompt and the schema are in [`src/credit_memo/agent.py`](src/credit_memo/agent.py), which is the place to start reading. The tools are in [`src/credit_memo/tools.py`](src/credit_memo/tools.py).
 
 A few things to know before you read the code:
 
@@ -31,7 +29,7 @@ A few things to know before you read the code:
 | Path | What it holds |
 |---|---|
 | `src/credit_memo/agent.py` | The memo schema, the prompt and the agent. |
-| `src/credit_memo/tools.py` | The two tools: `get_borrower` and `search_policy`. |
+| `src/credit_memo/tools.py` | The assessment, borrower retrieval and policy search tools. |
 | `src/credit_memo/workspace.py` | The workspace: one sandbox per conversation. |
 | `src/credit_memo/records.py` | Borrower files, statements and the policy, read from `data/`. |
 | `src/credit_memo/sandbox/` | The image: `Dockerfile`, `creditlib.py`, its tests and `VERSION`. |
