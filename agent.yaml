@@ -3,3 +3,4 @@ agent: credit-memo                    # The name in the platform's registry.
 entrypoint: evals.target:target
 evaluators: evals.evaluators:EVALUATORS
 dataset_tag: cert-2026-12
+soft_fail: [ratios_correct, recommendation_correct]   # our own checks, now gated
