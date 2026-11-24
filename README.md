@@ -145,3 +145,5 @@ The platform certifies this agent on that suite. The gate runs on every pull req
 | Send traffic to an environment | `uv run --env-file .env python scripts/traffic.py staging --n 20` |
 
 To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+The platform certifies each change to this repository.
