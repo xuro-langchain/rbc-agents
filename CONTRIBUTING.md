@@ -17,7 +17,7 @@ Everyone shares one repository and one LangSmith workspace. You work on a branch
 | Read the code, write Harbor tasks or write evaluators | `git` and `uv`. No keys. |
 | Run the tests | `uv sync`, then `uv run pytest -q`. No keys. |
 | Look at traces and scores | Your LangSmith API key and the workspace ID in `.env`. |
-| Run the agent yourself | An LLM Gateway key in `.env` as `OPENAI_API_KEY`. This is optional, because CI runs the agent on your pull request. |
+| Run the agent yourself | A model key in `.env`: an LLM Gateway key as `OPENAI_API_KEY`, or the settings in the README's [Model settings](README.md#model-settings). This is optional, because CI runs the agent on your pull request. |
 
 ## Where your work goes
 
@@ -31,12 +31,18 @@ Put your name on everything you create, so two people never collide.
 
 ## What CI does on your pull request
 
+CI runs the tests and then the gate for each of the two agents on every pull request. Each gate decides if your change can affect its agent.
+
 | If your pull request changes | CI | You get |
 |---|---|---|
-| `harbor/tasks/<your-name>/` | Runs your suite, one sandbox per trial. | A comment with a row per task, and a LangSmith experiment. |
-| The agent's code, prompt, tools, data or evals | Runs the gate as a full certification run. | A comment with the decision and each check. |
-| The coding agent, under `src/creditlib_maintainer/` | Runs the gate for `creditlib-maintainer`: its Harbor suite, two trials for each task. | A comment with the decision and each of the verifier's checks. |
-| Only docs or tests | Runs the gate, which carries the last certification forward. | A comment in about 20 seconds. |
+| `harbor/tasks/<your-name>/` | Runs your suite, one sandbox per trial. | A comment with a row per trial, and a LangSmith experiment. |
+| The agent's code, prompt, tools, data or evals | Runs the gate for `credit-memo` as a full certification run. | A comment with the decision and each check. |
+| The coding agent, under `src/creditlib_maintainer/` | Runs the gate for `creditlib-maintainer` as a full run: its Harbor suite, two trials for each task. | A comment with the decision and each of the verifier's checks. |
+| Only docs or tests | Runs both gates. Each gate carries the last certification forward. | A comment from each gate in about 20 seconds. |
+
+## What happens after you merge
+
+CI runs the gate again on `main`. A change that the gate certifies deploys to Staging at once. It deploys to Production only after an approver approves it in the platform's agent registry app. You can't approve your own change: the Agent Owner role doesn't have the permission. Refer to [Certification](README.md#certification) in the README.
 
 ## Add a Harbor task
 

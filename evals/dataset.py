@@ -12,12 +12,15 @@ and the version tag stays where it is.
 import json
 import pathlib
 
+import yaml
+
 from langsmith import Client
 from langsmith.utils import LangSmithNotFoundError
 
 NAME = "credit-memo-certification"
-TAG = "cert-2026-11"
-MEMOS = json.loads((pathlib.Path(__file__).parent / "reference_memos.json").read_text())
+HERE = pathlib.Path(__file__).parent
+TAG = yaml.safe_load((HERE.parent / "agent.yaml").read_text())["dataset_tag"]   # The version that the gate reads.
+MEMOS = json.loads((HERE / "reference_memos.json").read_text())
 
 
 def tagged(client: Client, dataset_id) -> bool:
@@ -31,8 +34,12 @@ def tagged(client: Client, dataset_id) -> bool:
 def main() -> None:
     client = Client()
     dataset = client.read_dataset(dataset_name=NAME)
-    existing = {e.metadata.get("case", e.metadata["borrower_id"]): e
-                for e in client.list_examples(dataset_id=dataset.id)}
+    existing = {}
+    for example in client.list_examples(dataset_id=dataset.id):
+        metadata = example.metadata or {}
+        case = metadata.get("case") or metadata.get("borrower_id")
+        if case:   # An example with no case and no borrower is not a reference memo. Leave it.
+            existing[case] = example
     changed = 0
     for memo in MEMOS:
         fields = dict(inputs={"borrower_id": memo["borrower_id"], "request": memo["request"]},

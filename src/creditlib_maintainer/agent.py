@@ -61,12 +61,17 @@ def trace_metadata(directory: str) -> dict:
     }
 
 
+def build_agent(backend):
+    """The agent, with its files and its shell on the backend. The backend must be a sandbox:
+    the agent runs the commands that it chooses, anywhere that the backend lets it."""
+    return create_deep_agent(model=build_model(), system_prompt=PROMPT, backend=backend,
+                             middleware=[retry_flagged_requests()], name="creditlib-maintainer")
+
+
 def make_graph(config: dict):
+    """The entry point for Harbor. The agent is inside the trial's sandbox, so its shell is the sandbox's shell."""
     directory = os.environ.get("CREDITLIB_DIR", ".")
-    # Shell commands get an empty environment, so code that the model writes sees no credentials.
-    # CREDITLIB_PATH says where `python` is when the agent does not run in the library's image.
+    # Shell commands get an empty environment, so the shell's environment has no credentials.
     backend = LocalShellBackend(root_dir=directory, virtual_mode=False, timeout=120,
-                                env={"PATH": os.environ.get("CREDITLIB_PATH", "/usr/local/bin:/usr/bin:/bin")})
-    agent = create_deep_agent(model=build_model(), system_prompt=PROMPT, backend=backend,
-                              middleware=[retry_flagged_requests()], name="creditlib-maintainer")
-    return agent.with_config(metadata=trace_metadata(directory))
+                                env={"PATH": "/usr/local/bin:/usr/bin:/bin"})
+    return build_agent(backend).with_config(metadata=trace_metadata(directory))

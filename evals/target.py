@@ -5,6 +5,7 @@ its files before the next example uses it. The pool grows only to the number of
 examples that run at the same time.
 """
 import atexit
+import contextlib
 import queue
 import uuid
 
@@ -23,12 +24,20 @@ def borrow() -> SandboxWorkspace:
         return space
 
 
+def give_back(space: SandboxWorkspace) -> None:
+    """Clean the sandbox and return it to the pool. A sandbox that fails to reset does not go back."""
+    space.reset()
+    IDLE.put(space)
+
+
 def target(inputs: dict) -> dict:
     space = borrow()
     try:
         result = build_agent(space).invoke({"messages": [{"role": "user", "content": inputs["request"]}]})
-    finally:
-        space.reset()
-        IDLE.put(space)
+    except BaseException:
+        with contextlib.suppress(Exception):   # The agent's error is the one to report.
+            give_back(space)
+        raise
+    give_back(space)
     memo = result.get("structured_response")
     return {"structured_response": memo.model_dump() if memo else None}

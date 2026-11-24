@@ -4,6 +4,7 @@ The agent's summary is not an input. Only the state of /work/creditlib counts.
 """
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -13,12 +14,14 @@ TESTS = pathlib.Path("/tests")
 
 def passes(tests: pathlib.Path) -> bool:
     """Do these tests pass against the agent's version of the library?"""
-    command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", str(tests)]
+    # -I keeps the library's folder off the path that Python finds pytest on. Pytest then adds it for the tests.
+    command = [sys.executable, "-I", "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", f"pythonpath={REPO}",
+               str(tests)]
     return subprocess.run(command, cwd=REPO).returncode == 0
 
 
 def test_count(folder: pathlib.Path) -> int:
-    return sum(path.read_text().count("\ndef test_") for path in folder.glob("test_*.py"))
+    return sum(len(re.findall(r"^def test_", path.read_text(), flags=re.M)) for path in folder.glob("test_*.py"))
 
 
 checks = {

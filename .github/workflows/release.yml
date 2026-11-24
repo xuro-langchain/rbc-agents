@@ -1,0 +1,69 @@
+# A certified build goes to Production only through this workflow.
+# The platform keeps the release state of each build on its experiment in LangSmith. The gate approves
+# a build when it certifies it, if the agent's risk tier needs no approval. For the other tiers,
+# a person approves the build in the registry app. That app cannot call GitHub, so this workflow
+# asks the platform every 10 minutes. The certify workflow also calls it after each Staging deploy.
+name: release
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule: [{cron: "*/10 * * * *"}]   # GitHub can start a scheduled run some minutes late.
+
+permissions: {contents: read, checks: read}
+
+# One run at a time. A run that waited then finds that the build is deployed, and deploys nothing.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+  LANGSMITH_WORKSPACE_ID: ${{ vars.LANGSMITH_WORKSPACE_ID }}
+  # The provider's key and the model settings. An empty value means the default (refer to README.md, Model settings).
+  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+  ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
+  MODEL: ${{ vars.MODEL }}
+  MODEL_ID: ${{ vars.MODEL_ID }}
+  MODEL_REASONING_EFFORT: ${{ vars.MODEL_REASONING_EFFORT }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.release.outputs.deploy == 'true' && (github.event_name == 'push' || steps.staging.outputs.conclusion == 'success') }}
+      commit: ${{ steps.release.outputs.commit }}
+      experiment: ${{ steps.release.outputs.experiment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the platform if the latest certified build can go to Production
+        id: release
+        uses: xuro-langchain/rbc-pantheon-platform/.github/actions/release@v1
+      # A build goes to Production only after its Staging deploy passed. The certify workflow calls this
+      # workflow after that deploy, on a push. The other runs ask GitHub for the result of the `staging` job.
+      - name: Look for the Staging deploy of this build
+        id: staging
+        if: steps.release.outputs.deploy == 'true' && github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.release.outputs.commit }}
+        run: |
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT/check-runs?check_name=staging" --jq '.check_runs[0].conclusion')
+          echo "The Staging deploy of $COMMIT: $conclusion"
+          echo "conclusion=$conclusion" >> "$GITHUB_OUTPUT"
+
+  production:
+    needs: check
+    if: needs.check.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment: production   # GitHub records each deploy here. The approval is in the registry app, not in this environment.
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ needs.check.outputs.commit }}"}   # The commit that the gate certified, not the newest commit.
+      - uses: astral-sh/setup-uv@v6
+      - run: scripts/deploy.sh production
+      - name: Record the deploy on the experiment
+        uses: xuro-langchain/rbc-pantheon-platform/.github/actions/release@v1
+        with: {deployed: "${{ needs.check.outputs.experiment }}"}

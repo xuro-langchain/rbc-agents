@@ -17,7 +17,7 @@ A relationship manager asks for a memo on a borrower. The agent reads the borrow
   CreditMemo  ──►  returned to the caller and filed as output/memo.json
 ```
 
-The agent has one prompt, two tools and one output schema. All three are in [`src/credit_memo/agent.py`](src/credit_memo/agent.py), which is the place to start reading.
+The agent has one prompt, two tools and one output schema. The prompt and the schema are in [`src/credit_memo/agent.py`](src/credit_memo/agent.py), which is the place to start reading. The tools are in [`src/credit_memo/tools.py`](src/credit_memo/tools.py).
 
 A few things to know before you read the code:
 
@@ -39,14 +39,14 @@ A few things to know before you read the code:
 | `data/` | Borrowers, statements and the credit policy. |
 | `evals/` | Reference memos, the certification dataset and this team's evaluators. |
 | `harbor/` | Harbor tasks, where a verifier grades what an agent leaves behind: the memo it files, or the library it patched. |
-| `scripts/` | `ask.py`, `build_image.py`, `deploy.sh` and `traffic.py`. |
+| `scripts/` | `ask.py`, `build_image.py`, `deploy.sh`, `traffic.py` and `maintain.py`. |
 | `agent.yaml` | The settings the certification gate reads. |
 
 ## Set up
 
 You don't need Docker. LangSmith builds the image and the deployments, and runs the Harbor trials.
 
-1. Copy `.env.example` to `.env`, then add your LangSmith API key, your workspace ID and an LLM Gateway key. The commands below pass this file to `uv` with `--env-file .env`.
+1. Copy `.env.example` to `.env`, then add your LangSmith API key, your workspace ID and a model key. The default is an LLM Gateway key in `OPENAI_API_KEY`. For a different provider, refer to [Model settings](#model-settings). The commands below pass this file to `uv` with `--env-file .env`.
 2. Install the dependencies:
 
    ```bash
@@ -73,6 +73,28 @@ You don't need Docker. LangSmith builds the image and the deployments, and runs 
 
    The trace appears under the `credit-memo` agent, in the Local environment.
 
+## Model settings
+
+The two agents get their model from [`src/credit_memo/model.py`](src/credit_memo/model.py). That file reads these settings from the environment and holds the defaults. `scripts/deploy.sh` and `harbor/run.sh` pass each setting that you set to the deployments and to the Harbor trials.
+
+| Setting | What it is | If you don't set it |
+|---|---|---|
+| `MODEL` | The provider and the model, as `provider:model`. For example, `anthropic:claude-sonnet-5-5`. | The agents use the LangSmith LLM Gateway. |
+| The provider's key | `ANTHROPIC_API_KEY` for Anthropic. `OPENAI_API_KEY` for the LLM Gateway (a gateway key) or for OpenAI. | The agent can't start. |
+| `MODEL_ID`, `MODEL_REASONING_EFFORT`, `OPENAI_BASE_URL` | Gateway settings: the model, its reasoning effort, and the endpoint. They have no effect on an Anthropic model. | The defaults in `model.py` apply. |
+| `JUDGE_MODEL` | A model of the same provider for LLM judges. For example, `claude-haiku-5-5`. | The judges use the agents' model. |
+
+To run on Anthropic, put these two lines in `.env` and remove the gateway settings:
+
+```bash
+MODEL=anthropic:claude-sonnet-5-5
+ANTHROPIC_API_KEY=<your Anthropic API key>
+```
+
+The Anthropic models are `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-haiku-5-5`.
+
+In CI, the key is the GitHub Actions secret with the same name, and each other setting is a GitHub Actions variable with the same name.
+
 ## Certification
 
 This agent is registered with the certification platform as `credit-memo`, risk tier 1. Every pull request runs the platform's gate, which is called from [`.github/workflows/certify.yml`](.github/workflows/certify.yml):
@@ -81,7 +103,15 @@ This agent is registered with the certification platform as `credit-memo`, risk 
 2. The platform's evaluators and this team's evaluators in [`evals/evaluators.py`](evals/evaluators.py) score each memo.
 3. The platform's policy decides. A blocked gate blocks the merge.
 
-When `main` is certified, it deploys to Staging and then to Production.
+When the gate reports a new certification for `main`, `main` deploys to Staging. This includes a change that was certified on its pull request. A change that cannot affect how the agent behaves deploys nothing.
+
+A certified build goes to Production only after a person approves it, because `credit-memo` is a tier 1 agent:
+
+1. The gate marks the certified build as awaiting approval.
+2. An approver opens the platform's agent registry app in LangSmith, reads the certification evidence, and selects **Approve for Production**. LangSmith records the approval on the build's experiment.
+3. [`.github/workflows/release.yml`](.github/workflows/release.yml) asks the platform every 10 minutes if a build is approved. It then deploys the commit that the gate certified, and the platform marks the build as deployed.
+
+The registry app cannot call GitHub, so the deploy starts up to 10 minutes after the approval. GitHub can start a scheduled run late. To start the deploy at once, run the `release` workflow by hand. If a newer build is certified before an older one is deployed, only the newer build can be deployed.
 
 The gate only does a full run when a change could affect how the agent behaves. For anything else, such as an edit to this file, it carries the last certification forward in a few seconds.
 
@@ -89,9 +119,9 @@ The gate only does a full run when a change could affect how the agent behaves. 
 
 `creditlib` is the statement library in the image. A second agent, `creditlib-maintainer`, takes an issue from an analyst and patches the library. It's a [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) agent with file tools and a shell, defined in [`src/creditlib_maintainer/agent.py`](src/creditlib_maintainer/agent.py), and registered in LangSmith as a [coding agent](https://docs.langchain.com/langsmith/coding-agents).
 
-The `creditlib-dev` image is its workplace: `creditlib.py`, a second module that reads the same statement files (`trend.py`, the analysts' trend tables), and the tests for both.
+It works on `creditlib.py`, on a second module that reads the same statement files (`trend.py`, the analysts' trend tables), and on the tests for both.
 
-You can't grade a patch from the agent's answer. Many patches are correct, and a summary that says "fixed, tests pass" can describe one that isn't. So the `maintenance` Harbor suite grades the outcome. Each task is one issue, and each trial boots the image, lets the agent work, then runs tests the agent never saw against the repository it left behind:
+You can't grade a patch from the agent's answer. Many patches are correct, and a summary that says "fixed, tests pass" can describe one that isn't. So the `maintenance` Harbor suite grades the outcome. Each task is one issue. Each trial boots a pinned snapshot of the library ([`harbor/environments/creditlib/`](harbor/environments/creditlib/)), lets the agent work, then runs tests the agent never saw against the repository it left behind:
 
 | Check | What it means |
 |---|---|
@@ -102,7 +132,7 @@ You can't grade a patch from the agent's answer. Many patches are correct, and a
 
 A trial gets the reward only if the first three hold.
 
-The platform certifies this agent on that suite. The gate runs it on every pull request that changes the agent, and reads the checks from the LangSmith experiment that Harbor records. [`src/creditlib_maintainer/agent.yaml`](src/creditlib_maintainer/agent.yaml) is the file the gate reads.
+The platform certifies this agent on that suite. The gate runs on every pull request. It runs the suite when a change could affect the agent, and carries the last certification forward for anything else. It reads the checks from the LangSmith experiment that Harbor records. [`src/creditlib_maintainer/agent.yaml`](src/creditlib_maintainer/agent.yaml) is the file the gate reads.
 
 ## Common tasks
 
@@ -112,7 +142,8 @@ The platform certifies this agent on that suite. The gate runs it on every pull 
 | Run the gate locally | `uv run --env-file .env python <platform repo>/gate/certify.py --agent-repo .` |
 | Check that the Harbor tasks are solvable | `harbor/run.sh starter oracle` |
 | Run the agent on the Harbor tasks | `harbor/run.sh starter` |
-| Run the coding agent on its issues | `harbor/run.sh maintenance` |
+| Grade the coding agent on its Harbor tasks | `harbor/run.sh maintenance` |
+| Give the coding agent an issue from its backlog, in a sandbox, on a new branch | `uv run --env-file .env python scripts/maintain.py src/creditlib_maintainer/issues/<issue>.md --pr` |
 | Scaffold a Harbor task for a borrower | `uv run python harbor/new_task.py <suite> <borrower id>` |
 | Deploy to an environment | `scripts/deploy.sh staging` |
 | Send traffic to an environment | `uv run --env-file .env python scripts/traffic.py staging --n 20` |

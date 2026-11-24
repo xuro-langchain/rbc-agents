@@ -3,7 +3,6 @@ import pandas as pd
 import pytest
 
 import creditlib
-import trend
 
 
 def write(path, columns: dict):

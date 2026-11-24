@@ -19,7 +19,7 @@ def borrowers() -> dict[str, dict]:
 
 
 def statement_path(borrower_id: str) -> pathlib.Path:
-    """The statement file: .csv for a core banking export, .xlsx for a client upload."""
+    """The statement file. A core banking export is a .csv. A client upload is a .xlsx or a .csv."""
     return next((DATA / "statements").glob(f"{borrower_id}.*"))
 
 

@@ -28,7 +28,8 @@ def scaffold(suite: str, borrower_id: str) -> pathlib.Path:
     b = BORROWERS[borrower_id]
     r = b["request"]
     task = HERE / "tasks" / suite / f"{borrower_id.lower()}-memo"
-    shutil.rmtree(task, ignore_errors=True)
+    if task.exists():   # The folder can hold expected values that a person entered.
+        sys.exit(f"{task.relative_to(ROOT)} exists. Delete the folder to make the task again.")
     shutil.copytree(HERE / "template", task)
     (task / "task.toml").write_text((task / "task.toml").read_text().format(task=task.name, **b))
     (task / "instruction.md").write_text(
@@ -43,7 +44,8 @@ def scaffold(suite: str, borrower_id: str) -> pathlib.Path:
     expected = REFERENCE.get(borrower_id, TO_FILL)
     (task / "tests/expected.json").write_text(json.dumps(expected, indent=2) + "\n")
     if borrower_id in REFERENCE:   # With a reference solution, `run.sh <suite> oracle` can prove the task has a solution.
-        memo = {"borrower_id": borrower_id, "sector": b["sector"], **expected,
+        memo = {"borrower_id": borrower_id, "sector": b["sector"],
+                **{key: value for key, value in expected.items() if key != "exceptions"},
                 "policy_exceptions": [{"rule": rule} for rule in expected["exceptions"]]}
         (task / "solution").mkdir()
         (task / "solution/solve.sh").write_text(

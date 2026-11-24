@@ -15,7 +15,14 @@ concurrency:
 env:
   LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
   LANGSMITH_WORKSPACE_ID: ${{ vars.LANGSMITH_WORKSPACE_ID }}
+  # The provider's key and the model settings. An empty value means the default (refer to README.md, Model settings).
   OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+  ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
+  MODEL: ${{ vars.MODEL }}
+  MODEL_ID: ${{ vars.MODEL_ID }}
+  MODEL_REASONING_EFFORT: ${{ vars.MODEL_REASONING_EFFORT }}
 
 jobs:
   harbor:
@@ -32,9 +39,10 @@ jobs:
           for suite in $suites; do
             [ -d "harbor/tasks/$suite" ] || continue
             export HARBOR_JOBS="$RUNNER_TEMP/harbor-$suite"
-            harbor/run.sh "$suite" || true
+            harbor/run.sh "$suite" || true   # A failed trial must still get its report.
             { echo "### Harbor suite \`$suite\`"; echo; python3 harbor/report.py "$HARBOR_JOBS"; echo; } >> harbor.md
           done
+          [ -f harbor.md ] || echo "This pull request changes no suite that still exists. Nothing ran." > harbor.md
           cat harbor.md >> "$GITHUB_STEP_SUMMARY"
       - uses: marocchino/sticky-pull-request-comment@v2
         with: {header: harbor, path: harbor.md}

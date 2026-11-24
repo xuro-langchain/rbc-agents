@@ -12,12 +12,13 @@ agent=$(sed -n 's/^agent: *\([a-z0-9-]*\).*/\1/p' agent.yaml)
 
 # The server reads its settings from .env.server (refer to langgraph.json).
 # This file contains only the settings for the model. It does not contain your other keys.
+# A setting that you did not set is not written, so the server uses the default in src/credit_memo/model.py.
 umask 077
-cat > .env.server <<ENV
-OPENAI_API_KEY=${OPENAI_API_KEY}
-OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://gateway.smith.langchain.com/openai/v1}
-MODEL_ID=${MODEL_ID:-gpt-5.6-terra}
-ENV
+: > .env.server
+for setting in MODEL MODEL_ID MODEL_REASONING_EFFORT OPENAI_API_KEY OPENAI_BASE_URL ANTHROPIC_API_KEY ANTHROPIC_BASE_URL; do
+  [ -z "${!setting:-}" ] || echo "$setting=${!setting}" >> .env.server
+done
+grep -q "_API_KEY=" .env.server || { echo "Set the API key of the model provider in .env. Refer to README.md." >&2; exit 1; }
 
 # The CLI reads the workspace of an organization-scoped key from LANGSMITH_TENANT_ID.
 export LANGSMITH_TENANT_ID=${LANGSMITH_TENANT_ID:-${LANGSMITH_WORKSPACE_ID:-}}
