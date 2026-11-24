@@ -4,7 +4,9 @@ import pandas as pd
 
 def read_statements(path):
     """A statement file (.csv from core banking, .xlsx from client uploads) as a DataFrame."""
-    return pd.read_excel(path) if str(path).endswith(".xlsx") else pd.read_csv(path)
+    frame = pd.read_excel(path) if str(path).endswith(".xlsx") else pd.read_csv(path)
+    # Some core banking exports carry a doubled byte-order mark, which leaves "\ufeffline_item" as a header.
+    return frame.rename(columns=lambda c: c.lstrip("\ufeff") if isinstance(c, str) else c)
 
 
 def load_latest(path):
