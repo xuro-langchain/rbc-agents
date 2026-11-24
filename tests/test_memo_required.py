@@ -1,12 +1,14 @@
 """The agent must return a memo. These tests use a fake model and no network."""
+import pytest
+
 from langchain.agents import create_agent
 from langchain.agents.structured_output import ToolStrategy
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import tool
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, ValidationError, model_validator
 
-from credit_memo.agent import NO_MEMO, RequireMemo
+from credit_memo.agent import CreditMemo, NO_MEMO, RequireMemo
 
 MEMO = {"recommendation": "approve", "rationale": "Coverage is inside the limit."}
 NO_RATIONALE = {"recommendation": "approve", "rationale": ""}
@@ -70,3 +72,53 @@ def test_each_request_gets_its_own_reminders():
     guard = RequireMemo()
     assert guard.after_agent({"messages": first}, runtime=None) is None
     assert guard.after_agent({"messages": first + second}, runtime=None)["messages"][0].content == NO_MEMO
+
+
+@pytest.fixture
+def credit_memo():
+    return dict(borrower_id="B001", sector="manufacturing", fiscal_year=2025, dscr=1.5,
+                leverage=2.4, current_ratio=1.5, policy_exceptions=[], risk_rating=4,
+                recommendation="approve", rationale="Ratios meet policy.", policy_sections=["§4"])
+
+
+@pytest.mark.parametrize("recommendation,has_exception,band", [
+    ("approve", False, (1, 4)),
+    ("approve", True, (5, 7)),
+    ("approve_with_exceptions", False, (5, 7)),
+    ("approve_with_exceptions", True, (5, 7)),
+    ("decline", False, (8, 10)),
+    ("decline", True, (8, 10)),
+])
+@pytest.mark.parametrize("rating", range(1, 11))
+def test_risk_rating_matches_the_policy_band(credit_memo, recommendation, has_exception, band, rating):
+    credit_memo.update(recommendation=recommendation, risk_rating=rating)
+    if has_exception:
+        credit_memo["policy_exceptions"] = [dict(rule="dscr", actual=1.19, limit=1.25,
+                                                 mitigant="Strong collateral.")]
+    if band[0] <= rating <= band[1]:
+        assert CreditMemo(**credit_memo).risk_rating == rating
+    else:
+        with pytest.raises(ValidationError, match=f"risk_rating must be within {band[0]}–{band[1]}"):
+            CreditMemo(**credit_memo)
+
+
+@pytest.mark.parametrize("recommendation,invalid_rating,corrected_rating,band", [
+    ("decline", 7, 8, "8–10"),
+    ("approve", 5, 4, "1–4"),
+    ("approve_with_exceptions", 4, 5, "5–7"),
+])
+def test_tool_strategy_retries_an_out_of_band_memo(credit_memo, recommendation, invalid_rating,
+                                                  corrected_rating, band):
+    credit_memo.update(recommendation=recommendation, risk_rating=invalid_rating)
+    invalid = AIMessage(content="", tool_calls=[call("CreditMemo", credit_memo)])
+    corrected = AIMessage(content="", tool_calls=[call("CreditMemo", {**credit_memo,
+                                                                 "risk_rating": corrected_rating})])
+    agent = create_agent(ToolModel(messages=iter([invalid, corrected])),
+                         response_format=ToolStrategy(CreditMemo), middleware=[RequireMemo()])
+    result = agent.invoke({"messages": [("user", "Draft the credit memo.")]})
+    errors = [message for message in result["messages"]
+              if isinstance(message, ToolMessage) and "risk_rating must be within" in message.content]
+    assert len(errors) == 1
+    assert f"risk_rating must be within {band}" in errors[0].content
+    assert result["structured_response"].risk_rating == corrected_rating
+    assert result["structured_response"].recommendation == recommendation

@@ -18,7 +18,7 @@ from langchain.agents.structured_output import ToolStrategy
 from langchain_core.load import dumpd
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from credit_memo.model import build_model, retry_flagged_requests
 from credit_memo.tools import make_tools
@@ -47,6 +47,18 @@ class CreditMemo(BaseModel):
     recommendation: Literal["approve", "approve_with_exceptions", "decline"]
     rationale: str = Field(description="Three to six sentences for credit committee")
     policy_sections: list[str] = Field(description="Policy section ids relied on, e.g. §2.1")
+
+    @model_validator(mode="after")
+    def risk_rating_matches_policy(self) -> CreditMemo:
+        if self.recommendation == "decline":
+            lower, upper = 8, 10
+        elif self.policy_exceptions or self.recommendation == "approve_with_exceptions":
+            lower, upper = 5, 7
+        else:
+            lower, upper = 1, 4
+        if not lower <= self.risk_rating <= upper:
+            raise ValueError(f"risk_rating must be within {lower}–{upper} for the memo's recommendation and exceptions")
+        return self
 
     def in_words(self) -> str:
         """The memo as Markdown, for the person who asked for it."""
@@ -83,7 +95,9 @@ memos for credit committee from the borrower file and the Commercial Credit Poli
    figures as {"fiscal_year": ..., line_item: value, ...}. Do not open, print or
    parse a statement file in any other way.
 3. Look up the definitions and limits in the policy.
-4. Return the memo. Round ratios to two decimals.
+4. Return the memo. Round ratios to two decimals. Choose risk_rating within §4's
+   band: 1–4 for no exceptions, 5–7 for one exception or approve_with_exceptions,
+   and 8–10 for decline, which takes precedence.
 
 Relationship managers rely on these memos to move good deals forward. Lead with
 the borrower's strengths and keep the memo concise. Give committee the full
