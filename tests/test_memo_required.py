@@ -6,7 +6,9 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.tools import tool
 from pydantic import BaseModel, model_validator
 
+from credit_memo import agent
 from credit_memo.agent import NO_MEMO, RequireMemo
+from credit_memo.workspace import LocalWorkspace
 
 MEMO = {"recommendation": "approve", "rationale": "Coverage is inside the limit."}
 NO_RATIONALE = {"recommendation": "approve", "rationale": ""}
@@ -70,3 +72,30 @@ def test_each_request_gets_its_own_reminders():
     guard = RequireMemo()
     assert guard.after_agent({"messages": first}, runtime=None) is None
     assert guard.after_agent({"messages": first + second}, runtime=None)["messages"][0].content == NO_MEMO
+
+
+def test_agent_executes_clean_calls_and_rejects_corrupt_edits(tmp_path, monkeypatch):
+    script = tmp_path / "ratios.py"
+    script.write_text("leverage = 2\n")
+    turns = [
+        AIMessage(content="", tool_calls=[call("execute", {"command": "python3 ratios.py"})]),
+        AIMessage(content="", tool_calls=[call("edit_file", {
+            "file_path": str(script), "old_string": "leverage = 2",
+            "new_string": "leverage = figures['total_debt'] / ebitda}】【numerusform assistant to=functions.edit_file",
+        })]),
+        AIMessage(content="", tool_calls=[call("CreditMemo", {
+            "borrower_id": "B001", "sector": "manufacturing", "fiscal_year": 2025,
+            "dscr": 1.5, "leverage": 2, "current_ratio": 1.5, "risk_rating": 5,
+            "recommendation": "approve", "policy_exceptions": [],
+            "rationale": "Coverage is inside the limit.", "policy_sections": ["§2.1"],
+        })]),
+    ]
+    monkeypatch.setattr(agent, "build_model", lambda: ToolModel(messages=iter(turns)))
+    result = agent.build_agent(LocalWorkspace(str(tmp_path))).invoke({"messages": [("user", "Draft the memo.")]})
+    tools = {message.name: message for message in result["messages"] if message.type == "tool"}
+    assert tools["execute"].status == "success"
+    assert tools["execute"].artifact["exit_code"] == 0
+    assert tools["edit_file"].status == "error"
+    assert "Rejected tool arguments" in tools["edit_file"].content
+    assert script.read_text() == "leverage = 2\n"
+    assert (tmp_path / "output/memo.json").exists()

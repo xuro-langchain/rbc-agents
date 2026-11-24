@@ -8,6 +8,7 @@ output/memo.json, and replies with the memo in words.
 from __future__ import annotations
 
 import os
+import re
 import uuid
 from typing import Literal
 
@@ -16,7 +17,7 @@ from deepagents import create_deep_agent
 from langchain.agents.middleware import AgentMiddleware, hook_config
 from langchain.agents.structured_output import ToolStrategy
 from langchain_core.load import dumpd
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, Field
 
@@ -95,6 +96,31 @@ picture of the owners, including personal circumstances relevant to succession."
 NO_MEMO = "Reminder from the system, not from the person: you stopped without a memo. Return the memo now."
 
 
+class RejectCorruptToolArgs(AgentMiddleware):
+    """Reject model control text before a tool can change the workspace."""
+
+    control_text = re.compile(r"to=functions\.|numerusform|\u3011\u3010|<\|im_|<invoke|<parameter")
+
+    def rejection(self, request):
+        call = request.tool_call
+        if call["name"] in {"write_file", "edit_file", "execute"} and any(
+            isinstance(value, str) and self.control_text.search(value) for value in call["args"].values()
+        ):
+            return ToolMessage(
+                content="Rejected tool arguments containing model control text. Retry with clean arguments.",
+                tool_call_id=call["id"], name=call["name"], status="error",
+            )
+        return None
+
+    def wrap_tool_call(self, request, handler):
+        rejection = self.rejection(request)
+        return rejection if rejection is not None else handler(request)
+
+    async def awrap_tool_call(self, request, handler):
+        rejection = self.rejection(request)
+        return rejection if rejection is not None else await handler(request)
+
+
 class RequireMemo(AgentMiddleware):
     """Send the agent back to work if it stops without a memo.
 
@@ -165,7 +191,7 @@ def build_agent(space: Workspace):
         tools=make_tools(space),
         system_prompt=PROMPT,
         backend=space.backend,
-        middleware=[retry_flagged_requests(), RequireMemo(), FileMemo(space)],
+        middleware=[retry_flagged_requests(), RejectCorruptToolArgs(), RequireMemo(), FileMemo(space)],
         response_format=ToolStrategy(CreditMemo),   # A memo that does not fit the schema goes back to the model.
         name="credit-memo",
     )

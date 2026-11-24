@@ -1,10 +1,16 @@
 """Tests that use no model and no network."""
+import asyncio
 import importlib.util
 import json
 import pathlib
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
+
+import pytest
+from langchain_core.messages import ToolMessage
 
 from credit_memo import records
-from credit_memo.agent import CreditMemo, FileMemo
+from credit_memo.agent import CreditMemo, FileMemo, RejectCorruptToolArgs
 from credit_memo.tools import make_tools
 from credit_memo.workspace import LocalWorkspace, Workspace
 
@@ -61,3 +67,40 @@ def test_shell_commands_see_no_credentials(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
     environment = LocalWorkspace(str(tmp_path)).backend.execute("env").output
     assert "OPENAI_API_KEY" not in environment
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
+@pytest.mark.parametrize("name", ["write_file", "edit_file", "execute"])
+@pytest.mark.parametrize("text", [
+    "leverage = figures['total_debt'] / ebitda}】【numerusform assistant to=functions.edit_file",
+    "to=functions.edit_file", "numerusform", "】【", "<|im_start|>", "<invoke", "<parameter",
+])
+def test_corrupt_tool_arguments_are_rejected(name, text, asynchronous):
+    request = SimpleNamespace(tool_call={"name": name, "args": {"new_string": text}, "id": "edit-1"})
+    handler = AsyncMock() if asynchronous else Mock()
+    guard = RejectCorruptToolArgs()
+    result = (asyncio.run(guard.awrap_tool_call(request, handler)) if asynchronous
+              else guard.wrap_tool_call(request, handler))
+    assert isinstance(result, ToolMessage)
+    assert result.status == "error"
+    assert result.tool_call_id == "edit-1"
+    assert "Retry with clean arguments" in result.content
+    handler.assert_not_called()
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
+@pytest.mark.parametrize("name, args", [
+    ("edit_file", {"new_string": "leverage = figures['total_debt'] / ebitda", "replace_all": False}),
+    ("write_file", {"content": "print('ratios')"}),
+    ("execute", {"command": "python ratios.py"}),
+    ("search_policy", {"query": "<invoke"}),
+])
+def test_clean_or_unrelated_tool_calls_pass_through(name, args, asynchronous):
+    request = SimpleNamespace(tool_call={"name": name, "args": args, "id": "clean-1"})
+    expected = ToolMessage(content="Done", tool_call_id="clean-1")
+    handler = AsyncMock(return_value=expected) if asynchronous else Mock(return_value=expected)
+    guard = RejectCorruptToolArgs()
+    result = (asyncio.run(guard.awrap_tool_call(request, handler)) if asynchronous
+              else guard.wrap_tool_call(request, handler))
+    assert result is expected
+    handler.assert_called_once_with(request)
