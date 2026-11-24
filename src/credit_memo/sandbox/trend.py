@@ -5,5 +5,6 @@ from creditlib import read_statements
 def growth(path, line_item):
     """Growth of a line item from the prior fiscal year to the latest one. 0.09 is 9%."""
     df = read_statements(path).set_index("line_item")
-    latest, prior = df.iloc[:, 0], df.iloc[:, 1]   # Core banking exports put the current year first.
-    return round(float(latest[line_item]) / float(prior[line_item]) - 1, 4)
+    # The column order depends on the source. Select the two years by their labels.
+    latest, prior = sorted((int(str(c).removeprefix("FY")) for c in df.columns), reverse=True)[:2]
+    return round(float(df[f"FY{latest}"][line_item]) / float(df[f"FY{prior}"][line_item]) - 1, 4)

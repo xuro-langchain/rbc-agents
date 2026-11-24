@@ -47,6 +47,14 @@ def test_load_latest_agrees_with_the_reference_memos():
         assert abs(dscr - memo["reference"]["dscr"]) <= 0.01
 
 
+def test_load_latest_reads_the_latest_year_for_each_source():
+    for borrower_id, borrower in records.borrowers().items():
+        path = records.statement_path(borrower_id)
+        statements = creditlib().read_statements(path).set_index("line_item")
+        latest = creditlib().load_latest(path)
+        assert latest["revenue"] == float(statements["FY2025"]["revenue"]), borrower["statements_source"]
+
+
 def test_the_finished_memo_is_filed_and_sent_as_the_reply(tmp_path):
     memo = CreditMemo(borrower_id="B001", sector="manufacturing", fiscal_year=2025, dscr=1.19, leverage=2.4,
                       current_ratio=1.5, risk_rating=5, recommendation="approve_with_exceptions",
