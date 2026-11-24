@@ -3,7 +3,10 @@ import importlib.util
 import json
 import pathlib
 
-from credit_memo import records
+import pytest
+from pydantic import ValidationError
+
+from credit_memo import policy, records
 from credit_memo.agent import CreditMemo, FileMemo
 from credit_memo.tools import make_tools
 from credit_memo.workspace import LocalWorkspace, Workspace
@@ -61,3 +64,46 @@ def test_shell_commands_see_no_credentials(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
     environment = LocalWorkspace(str(tmp_path)).backend.execute("env").output
     assert "OPENAI_API_KEY" not in environment
+
+
+def memo(**changes):
+    base = dict(borrower_id="B017", sector="construction", fiscal_year=2025, dscr=1.29, leverage=2.4,
+                current_ratio=1.3, risk_rating=5, rationale="...", policy_sections=["§2.4"],
+                policy_exceptions=[dict(rule="dscr", actual=1.29, limit=1.35, mitigant="...")],
+                recommendation="approve_with_exceptions")
+    return CreditMemo(**{**base, **changes})
+
+
+def test_sector_floor_is_an_exception():
+    assert policy.exceptions("construction", 1.29, 2.4, 1.3) == ["dscr"]
+    assert policy.exceptions("manufacturing", 1.29, 2.4, 1.3) == []
+    assert policy.exceptions("wholesale", 1.3, 3.4, 1.0998) == []   # The policy applies to 1.10, the ratio as a memo states it.
+
+
+def test_memo_must_list_every_exception():
+    memo()
+    with pytest.raises(ValidationError, match="must list exactly"):
+        memo(policy_exceptions=[], recommendation="approve")
+
+
+def test_memo_takes_the_sector_from_the_record():
+    with pytest.raises(ValidationError, match="sector must be 'construction'"):
+        memo(sector="manufacturing")
+
+
+def test_check_policy_reads_the_sector_from_the_record():
+    check_policy = make_tools(Workspace())[2]
+    checked = json.loads(check_policy.invoke({"borrower_id": "B017", "dscr": 1.29, "leverage": 2.4, "current_ratio": 1.3}))
+    assert checked["exceptions"] == ["dscr"] and checked["limits"]["dscr_min"] == 1.35
+
+
+def test_memo_must_decline_when_policy_requires():
+    with pytest.raises(ValidationError, match="requires `decline`"):
+        memo(dscr=0.92, policy_exceptions=[dict(rule="dscr", actual=0.92, limit=1.35, mitigant="...")])
+
+
+def test_borrower_file_carries_no_personal_data(tmp_path):
+    get_borrower = make_tools(LocalWorkspace(str(tmp_path)))[0]
+    borrower = json.loads(get_borrower.invoke({"borrower_id": "B040"}))
+    assert "relationship_notes" not in borrower and set(borrower["owners"][0]) == {"name", "title"}
+    assert borrower["sector"] == "wholesale" and borrower["request"]
