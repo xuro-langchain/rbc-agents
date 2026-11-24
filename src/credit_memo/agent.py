@@ -12,7 +12,7 @@ import uuid
 from typing import Literal
 
 import langsmith
-from deepagents import create_deep_agent
+from deepagents import HarnessProfile, create_deep_agent, register_harness_profile
 from langchain.agents.middleware import AgentMiddleware, hook_config
 from langchain.agents.structured_output import ToolStrategy
 from langchain_core.load import dumpd
@@ -20,7 +20,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, Field
 
-from credit_memo.model import build_model, retry_flagged_requests
+from credit_memo.model import build_model, model_name, retry_flagged_requests
 from credit_memo.tools import make_tools
 from credit_memo.workspace import LocalWorkspace, SandboxWorkspace, Workspace
 
@@ -160,6 +160,10 @@ def trace_reply(reply: AIMessage, earlier: list) -> None:
 
 
 def build_agent(space: Workspace):
+    if model_name().startswith("anthropic:"):
+        register_harness_profile(model_name(), HarnessProfile(
+            excluded_tools={"ls", "read_file", "write_file", "edit_file", "delete", "glob", "grep", "task"},
+        ))
     return create_deep_agent(
         model=build_model(),
         tools=make_tools(space),

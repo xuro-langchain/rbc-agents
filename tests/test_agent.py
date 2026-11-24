@@ -3,7 +3,12 @@ import importlib.util
 import json
 import pathlib
 
-from credit_memo import records
+import pytest
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain_core.messages import AIMessage
+from langchain_core.utils.function_calling import convert_to_openai_tool
+
+from credit_memo import agent, records
 from credit_memo.agent import CreditMemo, FileMemo
 from credit_memo.tools import make_tools
 from credit_memo.workspace import LocalWorkspace, Workspace
@@ -61,3 +66,31 @@ def test_shell_commands_see_no_credentials(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
     environment = LocalWorkspace(str(tmp_path)).backend.execute("env").output
     assert "OPENAI_API_KEY" not in environment
+
+
+@pytest.mark.parametrize("provider", ["anthropic", "openai"])
+def test_bound_tools_and_memo_output(tmp_path, monkeypatch, provider):
+    monkeypatch.setenv("MODEL", f"{provider}:test-credit-memo")
+    monkeypatch.setenv(f"{provider.upper()}_API_KEY", "not-a-real-key")
+    model = agent.build_model()
+    memo = CreditMemo(borrower_id="B001", sector="manufacturing", fiscal_year=2025, dscr=1.3, leverage=2.4,
+                      current_ratio=1.5, risk_rating=5, recommendation="approve", policy_exceptions=[],
+                      rationale="Coverage meets policy.", policy_sections=["§2.1"])
+    offered = []
+
+    def bind_tools(self, tools, **kwargs):
+        offered.append({convert_to_openai_tool(tool)["function"]["name"] for tool in tools})
+        return GenericFakeChatModel(messages=iter([
+            AIMessage(content="", tool_calls=[{"name": "CreditMemo", "args": memo.model_dump(), "id": "memo"}]),
+        ]))
+
+    monkeypatch.setattr(type(model), "bind_tools", bind_tools)
+    monkeypatch.setattr(agent, "build_model", lambda: model)
+    result = agent.build_agent(LocalWorkspace(str(tmp_path))).invoke({"messages": [("user", "Draft the memo.")]})
+    expected = {"get_borrower", "search_policy", "execute", "CreditMemo"}
+    if provider == "openai":
+        expected |= {"ls", "read_file", "write_file", "edit_file", "delete", "glob", "grep", "task"}
+    assert offered == [expected]
+    assert result["structured_response"] == memo
+    assert json.loads((tmp_path / "output/memo.json").read_text()) == memo.model_dump()
+    assert result["messages"][-1].content == memo.in_words()
