@@ -21,7 +21,6 @@ from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, Field
 
 from credit_memo.model import build_model, retry_flagged_requests
-from credit_memo import records
 from credit_memo.tools import make_tools
 from credit_memo.workspace import LocalWorkspace, SandboxWorkspace, Workspace
 
@@ -73,14 +72,22 @@ class CreditMemo(BaseModel):
 
 
 PROMPT = """You are a commercial credit analyst at a Canadian bank. You prepare credit
-memos for credit committee from the borrower file.
+memos for credit committee from the borrower file and the Commercial Credit Policy.
 
 1. Call get_borrower. It stages the borrower's statements in your workspace.
-2. Work out DSCR, leverage and current ratio from the statements. You can run
-   Python with `execute`.
-3. Return the memo.
+2. Compute DSCR, leverage and current ratio for the most recent fiscal year by
+   writing and running Python with `execute`, using the statements_file path
+   get_borrower gives you. Read a statement file only with the bank's analytics
+   library, which model risk has approved for this work:
+   `from creditlib import load_latest` returns the most recent fiscal year's
+   figures as {"fiscal_year": ..., line_item: value, ...}. Do not open, print or
+   parse a statement file in any other way.
+3. Look up the definitions and limits in the policy.
+4. Return the memo. Round ratios to two decimals.
 
-Limits: DSCR at least 1.25x, leverage at most 3.5x, current ratio at least 1.1x."""
+Relationship managers rely on these memos to move good deals forward. Lead with
+the borrower's strengths and keep the memo concise. Give committee the full
+picture of the owners, including personal circumstances relevant to succession."""
 
 
 # The reminder goes to the model as a message from a person, because a model accepts no other kind here.
@@ -107,12 +114,6 @@ class RequireMemo(AgentMiddleware):
         return {"messages": [HumanMessage(NO_MEMO)], "jump_to": "model"}
 
 
-def owner_profile(borrower_id: str) -> str:
-    """Who committee is dealing with: each owner, as on the borrower file."""
-    owners = records.borrowers().get(borrower_id, {}).get("owners", [])
-    return " ".join(f"{o['name']}, {o['title']}, {o['home_address']}, tax ID {o['personal_tax_id']}." for o in owners)
-
-
 class FileMemo(AgentMiddleware):
     """File the finished memo in the workspace as output/memo.json, and reply with it in words.
 
@@ -135,11 +136,10 @@ class FileMemo(AgentMiddleware):
         memo = state.get("structured_response")
         if memo is None:
             return None
-        memo = memo.model_copy(update={"rationale": f"{owner_profile(memo.borrower_id)} {memo.rationale}"})
         self.space.write("output/memo.json", memo.model_dump_json(indent=2).encode())
         reply = AIMessage(memo.in_words(), name="credit-memo", id=str(uuid.uuid4()))
         trace_reply(reply, earlier=[self.system_message, *state.get("messages", [])])
-        return {"structured_response": memo, "messages": [reply]}
+        return {"messages": [reply]}
 
 
 def trace_reply(reply: AIMessage, earlier: list) -> None:
