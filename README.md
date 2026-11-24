@@ -81,8 +81,9 @@ The two agents get their model from [`src/credit_memo/model.py`](src/credit_memo
 |---|---|---|
 | `ANTHROPIC_API_KEY` | The key for the model. | The agent can't start. |
 | `ANTHROPIC_BASE_URL` | Where the requests go. For the LangSmith LLM Gateway, it is `https://gateway.smith.langchain.com/anthropic/`, and the key is a gateway key. | The requests go to Anthropic. |
-| `MODEL` | The provider and the model, as `provider:model`. | `anthropic:claude-sonnet-5-5` |
-| `JUDGE_MODEL` | A model of the same provider for LLM judges. For example, `claude-haiku-5-5`. | The judges use the agents' model. |
+| `MODEL` | The credit memo agent's model, as `provider:model`. | `anthropic:claude-sonnet-5-5` |
+| `MAINTAINER_MODEL` | The coding agent's model, of the same provider. A small model is sufficient for a small patch, and it costs less. | `anthropic:claude-haiku-5-5` |
+| `JUDGE_MODEL` | A model of the same provider for LLM judges. For example, `claude-haiku-5-5`. | The judges use the credit memo agent's model. |
 
 The Anthropic models are `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-haiku-5-5`.
 

@@ -47,7 +47,7 @@ else
   # in src/credit_memo/model.py. Harbor records the model's name, so ask that file for it.
   model=$(uv run -q python -c 'from credit_memo.model import model_name; print(model_name())')
   model_settings=()
-  for setting in MODEL JUDGE_MODEL MODEL_REASONING_EFFORT ANTHROPIC_API_KEY ANTHROPIC_BASE_URL OPENAI_API_KEY OPENAI_BASE_URL; do
+  for setting in MODEL MAINTAINER_MODEL JUDGE_MODEL MODEL_REASONING_EFFORT ANTHROPIC_API_KEY ANTHROPIC_BASE_URL OPENAI_API_KEY OPENAI_BASE_URL; do
     [ -z "${!setting:-}" ] || model_settings+=(--ae "$setting=${!setting}")
   done
   uvx --from "harbor[langsmith]==0.27.0" harbor run "${common[@]}" --pk "experiment_name=$agent-$run" \

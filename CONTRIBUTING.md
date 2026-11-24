@@ -17,7 +17,7 @@ Everyone shares one repository and one LangSmith workspace. You work on a branch
 | Read the code, write Harbor tasks or write evaluators | `git` and `uv`. No keys. |
 | Run the tests | `uv sync`, then `uv run pytest -q`. No keys. |
 | Look at traces and scores | Your LangSmith API key and the workspace ID in `.env`. |
-| Run the agent yourself | A model key in `.env`: an LLM Gateway key as `OPENAI_API_KEY`, or the settings in the README's [Model settings](README.md#model-settings). This is optional, because CI runs the agent on your pull request. |
+| Run the agent yourself | A model key in `.env`: `ANTHROPIC_API_KEY`. The README's [Model settings](README.md#model-settings) has the other settings. This is optional, because CI runs the agent on your pull request. |
 
 ## Where your work goes
 
