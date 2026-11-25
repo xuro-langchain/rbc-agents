@@ -29,6 +29,12 @@ def test_the_default_is_claude(settings):
     assert build_judge_model() == "anthropic:claude-sonnet-5-5"
 
 
+def test_the_coding_agent_has_a_smaller_model_by_default(settings):
+    assert model.build_maintainer_model() == "anthropic:claude-haiku-5-5"
+    settings.setenv("MAINTAINER_MODEL", "anthropic:claude-sonnet-5-5")
+    assert model.build_maintainer_model() == "anthropic:claude-sonnet-5-5"
+
+
 def test_judge_model_names_a_model_of_the_same_provider(settings):
     settings.setenv("JUDGE_MODEL", "claude-haiku-5-5")
     assert build_judge_model() == "anthropic:claude-haiku-5-5"
