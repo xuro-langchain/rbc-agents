@@ -60,7 +60,9 @@ class SandboxWorkspace(Workspace):
     def reset(self) -> None:
         """Remove all files from the last use, so that the next use starts clean."""
         # /tmp/smithbox belongs to the sandbox runtime. Keep it.
-        self.sandbox.run(f"rm -rf {ROOT}/* && find /tmp -mindepth 1 -maxdepth 1 ! -name smithbox -exec rm -rf {{}} + "
+        # `find` also removes a file whose name starts with a dot. `rm -rf {ROOT}/*` leaves such a file.
+        self.sandbox.run(f"find {ROOT} -mindepth 1 -maxdepth 1 -exec rm -rf {{}} + "
+                         f"&& find /tmp -mindepth 1 -maxdepth 1 ! -name smithbox -exec rm -rf {{}} + "
                          f"&& mkdir -p {ROOT}/statements {ROOT}/output")
 
     def close(self) -> None:

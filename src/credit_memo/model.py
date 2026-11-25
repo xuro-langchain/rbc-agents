@@ -1,8 +1,10 @@
-"""The chat model. The default is Claude Sonnet 5.5 from Anthropic.
+"""The chat models. The defaults are Claude models from Anthropic.
 
 All settings come from the environment:
 
-  MODEL                   A provider and a model, as provider:model. The default is "anthropic:claude-sonnet-5-5".
+  MODEL                   The credit memo agent's model, as provider:model. The default is "anthropic:claude-sonnet-5-5".
+  MAINTAINER_MODEL        The coding agent's model, of the same provider. The default is "anthropic:claude-haiku-5-5":
+                          a small model is sufficient for a small patch, and it costs less.
   JUDGE_MODEL             A model of the same provider for LLM judges, for example "claude-haiku-5-5".
                           The default is the agents' model.
   ANTHROPIC_API_KEY       The key for an anthropic model. For an openai model, it is OPENAI_API_KEY.
@@ -22,7 +24,8 @@ from langchain.chat_models import init_chat_model
 from langchain_openai import ChatOpenAI
 
 DEFAULT_MODEL = "anthropic:claude-sonnet-5-5"
-SETTINGS = ("MODEL", "JUDGE_MODEL", "MODEL_REASONING_EFFORT", "ANTHROPIC_BASE_URL", "OPENAI_BASE_URL")
+DEFAULT_MAINTAINER_MODEL = "anthropic:claude-haiku-5-5"
+SETTINGS = ("MODEL", "MAINTAINER_MODEL", "JUDGE_MODEL", "MODEL_REASONING_EFFORT", "ANTHROPIC_BASE_URL", "OPENAI_BASE_URL")
 
 # CI gives a variable an empty value when the repository does not set it. An empty value means the default.
 # A provider's package reads an empty endpoint as an endpoint, so remove each setting that is empty.
@@ -32,12 +35,17 @@ for name in SETTINGS:
 
 
 def model_name() -> str:
-    """The agents' model, as provider:name."""
+    """The credit memo agent's model, as provider:name."""
     return os.environ.get("MODEL", DEFAULT_MODEL)
 
 
+def maintainer_model_name() -> str:
+    """The coding agent's model, as provider:name."""
+    return os.environ.get("MAINTAINER_MODEL", DEFAULT_MAINTAINER_MODEL)
+
+
 def judge_model_name() -> str:
-    """The judges' model, as provider:name. The judges use the agents' provider, so one key is sufficient."""
+    """The judges' model, as provider:name. The judges use the agent's provider, so one key is sufficient."""
     provider, _, name = model_name().partition(":")
     return f"{provider}:{os.environ.get('JUDGE_MODEL', name)}"
 
@@ -49,6 +57,10 @@ def base_url(model: str) -> str | None:
 
 def build_model():
     return chat_model(model_name())
+
+
+def build_maintainer_model():
+    return chat_model(maintainer_model_name())
 
 
 def build_judge_model():

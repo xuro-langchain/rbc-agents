@@ -12,7 +12,7 @@ import os
 import shutil
 import subprocess
 
-from credit_memo.model import build_model, retry_flagged_requests
+from credit_memo.model import build_maintainer_model, retry_flagged_requests
 from deepagents import create_deep_agent
 from deepagents.backends import LocalShellBackend
 
@@ -64,7 +64,7 @@ def trace_metadata(directory: str) -> dict:
 def build_agent(backend):
     """The agent, with its files and its shell on the backend. The backend must be a sandbox:
     the agent runs the commands that it chooses, anywhere that the backend lets it."""
-    return create_deep_agent(model=build_model(), system_prompt=PROMPT, backend=backend,
+    return create_deep_agent(model=build_maintainer_model(), system_prompt=PROMPT, backend=backend,
                              middleware=[retry_flagged_requests()], name="creditlib-maintainer")
 
 
