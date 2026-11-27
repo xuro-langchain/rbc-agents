@@ -142,12 +142,22 @@ The fourth line depends on your role. Most participants hold the Evaluator role,
 3. Open any row. The trace shows the request, the tool calls and the memo at the end.
 4. In the left sidebar, select **Custom Apps**, and open the agent registry app. This app lists each agent with its risk tier and its last certification.
 
+## Step 8. Use the workspace's model key
+
+The Playground reads model keys from your browser by default. In this series, the LLM judges use a key that the workspace holds, so set the Playground to use that key. You do this once.
+
+1. In the left sidebar, select **Playground**.
+2. Open **Secrets & API keys**, and choose **Workspace**.
+
+If you skip this step, a run in the Playground or in the Evaluator Playground can fail with a 403 error.
+
 Next: [Session 1](SESSION_1_agent_and_example_evaluators.md).
 
 ## Troubleshooting
 
 | Issue | Solution |
 |---|---|
+| A run in the Playground or the Evaluator Playground fails with `403` and `Forbidden` | The Playground used a key from your browser. Open **Secrets & API keys** and choose **Workspace** ([step 8](#step-8-use-the-workspaces-model-key)). |
 | A repository link shows a 404 page | You haven't accepted the GitHub invitation, or you are signed in to GitHub with a different account. Open the invitation link in step 1 |
 | `uv: command not found` after you installed it | Open a new terminal window |
 | `uv run pytest -q` reports a failure | Run `git status`. If you changed a file, undo the change. If you didn't, tell LangChain and include the output |

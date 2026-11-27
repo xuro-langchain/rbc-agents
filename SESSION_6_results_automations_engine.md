@@ -36,6 +36,8 @@ The tasks join the agent's Harbor suite, and a new policy version makes the suit
 
 What runs without a person, and where each part is defined. It is on [the platform's page for this session](https://github.com/xuro-langchain/rbc-pantheon-platform/blob/main/SESSION_6_automations.md).
 
+In [session 2](SESSION_2_evaluator_workshop.md#4-align-the-judge), an automation kept the fair-lending judge's alignment queue filled. The review queue is the same kind of rule: it sends the runs that match a filter to an annotation queue. For the coding agent, no evaluator grades a patch in Production, so a person reviews each run. Those verdicts are the labels that we would align a judge with, if we wanted a judge to make that check.
+
 ### 5. Engine
 
 LangSmith Engine has read the agent's production traces since the series started, with no evaluator and no dataset. We open it and compare what it found with what we found. Engine also proposes a fix for each issue, which is one way to automate evaluation improvements.

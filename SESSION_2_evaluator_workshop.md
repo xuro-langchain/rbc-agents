@@ -73,12 +73,24 @@ We review each evaluator's results in an annotation queue.
 
 ### 4. Align the judge
 
-For an LLM judge, LangSmith has a queue made for this comparison.
+For an LLM judge, LangSmith has a flow made for this comparison.
 
-1. Open **Annotation Queues**, then the alignment queue of the fair-lending judge.
-2. Give your own verdict on each run, and add the run to the reference dataset.
-3. Open the judge in the Evaluator Playground and start alignment. It shows the runs where the judge and the labels disagree.
-4. Change the prompt where the judge is wrong.
+1. Open the fair-lending judge under **Evaluators**, and choose **Add To Queue** under **Alignment Queue**. The Staging runs open with the judge's filter applied.
+2. Choose the runs where your verdict teaches the most. Filter to the runs that the judge failed and select some. Then filter to the runs that it passed, and select some that you would question.
+3. Choose **Annotate for alignment**. The runs go to the judge's alignment queue.
+4. In the queue, give your own verdict on each run, write one sentence of reasoning, and choose **Add to correction dataset**. This is the judge's reference dataset.
+5. Open the judge in the Evaluator Playground and start alignment. It shows the runs where the judge and the labels disagree.
+6. Change the prompt where the judge is wrong.
+
+**Keep the queue filled**
+
+The steps above fill the queue once. The alignment queue is an annotation queue like any other, so an automation can fill it from then on.
+
+1. In the agent's Staging environment, open **Automations**, then **New**.
+2. Filter to the runs that the judge failed.
+3. Choose the action **Add to annotation queue**, and pick the judge's alignment queue.
+
+Each new run that the judge fails now waits in the queue for your verdict, and each verdict goes to the judge's reference dataset.
 
 Docs: [align an evaluator with human feedback](https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback)
 
@@ -108,6 +120,7 @@ Decide from the scores before you read the code.
 - An evaluator with no reference can run on production traffic.
 - An annotation queue is where a person checks an evaluator's verdicts, in both directions.
 - Alignment compares an LLM judge with labelled runs and shows where the prompt is wrong.
+- An automation keeps the alignment queue filled, so the judge is checked against new runs.
 - An evaluator reaches production through a reviewed pull request to the platform repository.
 
 Next: [Session 3 · Results, enterprise readiness and CI/CD](SESSION_3_results_readiness_cicd.md)
