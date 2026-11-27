@@ -7,7 +7,7 @@ Two demo agents for the evals series. All data is synthetic.
 | Credit memo agent | Drafts commercial credit memos for the credit committee | [`src/credit_memo/`](src/credit_memo/), and this page |
 | Coding agent, `creditlib-maintainer` | Patches the bank's statement library from an analyst's issue | [`src/creditlib_maintainer/`](src/creditlib_maintainer/), with [its own README](src/creditlib_maintainer/README.md) |
 
-The course starts with [Session 0 · Setup](SESSION_0_setup.md), about 20 minutes. Each session has a `SESSION_<n>` page next to this file.
+This repository is one of three for the series. The [course repository](https://github.com/xuro-langchain/rbc-evals) has the outline and a page for each session, and this repository is cloned into it. The course starts with [Session 0 · Setup](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_0_setup.md), about 20 minutes.
 
 The rest of this page is about the credit memo agent:
 
@@ -118,7 +118,7 @@ uv run --env-file .env python scripts/ask.py B001
 
 ## 4. Set up for the evals
 
-You need your own LangSmith API key and the ID of the shared workspace. [Session 0](SESSION_0_setup.md) has each step. The short version:
+You need your own LangSmith API key and the ID of the shared workspace. [Session 0](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_0_setup.md) has each step. The short version:
 
 ```bash
 cp .env.example .env
@@ -140,17 +140,17 @@ git clone https://github.com/xuro-langchain/rbc-pantheon-platform.git pantheon-p
 
 ## 5. Assignments
 
-Each session has a page with the full instructions. Both weeks follow the same order: LangChain presents on Monday, we build together on Wednesday, and LangChain presents the results on Friday.
+Each session has a page with the full instructions, in the [course repository](https://github.com/xuro-langchain/rbc-evals). Both weeks follow the same order: LangChain presents on Monday, we build together on Wednesday, and LangChain presents the results on Friday.
 
 | Session | Bring | Exercise |
 |---|---|---|
-| [0. Setup](SESSION_0_setup.md) | | Set up, and run `scripts/check_setup.py` |
-| [1. The agent and example evaluators](SESSION_1_agent_and_example_evaluators.md) | A working setup | |
-| [2. Evaluator workshop](SESSION_2_evaluator_workshop.md) | Evaluator ideas | A pull request with your evaluator, in the platform repository |
-| [3. Results, enterprise readiness and CI/CD](SESSION_3_results_readiness_cicd.md) | Your choice between three candidate improvements, with scores | |
-| [4. Harbor and example tasks](SESSION_4_harbor_and_example_tasks.md) | | |
-| [5. Harbor task workshop](SESSION_5_harbor_task_workshop.md) | Task ideas | A pull request with your Harbor tasks |
-| [6. Results, automations and Engine](SESSION_6_results_automations_engine.md) | Your choice between three candidate improvements for the coding agent | |
+| [0. Setup](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_0_setup.md) | | Set up, and run `scripts/check_setup.py` |
+| [1. The agent and example evaluators](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_1_agent_and_example_evaluators.md) | A working setup | |
+| [2. Evaluator workshop](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_2_evaluator_workshop.md) | Evaluator ideas | A pull request with your evaluator, in the platform repository |
+| [3. Results, enterprise readiness and CI/CD](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_3_results_readiness_cicd.md) | Your choice between three candidate improvements, with scores | |
+| [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_4_harbor_and_example_tasks.md) | | |
+| [5. Harbor task workshop](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_5_harbor_task_workshop.md) | Task ideas | A pull request with your Harbor tasks |
+| [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_6_results_automations_engine.md) | Your choice between three candidate improvements for the coding agent | |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has guidelines for the shared repositories: branch names, where your files go, and what CI does on your pull request.
 
@@ -180,8 +180,6 @@ Its [README](src/creditlib_maintainer/README.md) has the same five parts as this
 | `evals/` | Reference memos, the certification dataset and this team's evaluators |
 | `harbor/` | Harbor tasks, and the script that runs them |
 | `scripts/` | `check_setup.py`, `ask.py`, `build_image.py`, `deploy.sh`, `traffic.py` and `maintain.py` |
-| `SESSION_0` to `SESSION_6` | The course: setup, and a page for each session |
-| `docs/examples/` | Four worked example evaluators |
 | `agent.yaml` | The settings that the gate reads |
 
 ### Model settings

@@ -15,7 +15,7 @@ warnings.filterwarnings("ignore")   # A warning from a library is not something 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 AGENT = "credit-memo"
-GUIDE = "SESSION_0_setup.md"
+GUIDE = "SESSION_0_setup.md in the course folder"
 
 
 def ok(text: str) -> None:
