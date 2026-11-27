@@ -83,7 +83,7 @@ On every pull request, CI runs the gate for each of the two agents. When your pu
 
 ## 3. Set up the agent
 
-If you finished [Getting started](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_0_setup.md), you need nothing more for this agent. It uses the same repository, the same `uv sync` and the same `.env` file. CI runs the agent for you on each pull request.
+If you finished [Getting started](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_0_setup.md), you need nothing more for this agent. It uses the same repository, the same `uv sync` and the same `.env` file. CI runs the agent for you on each pull request.
 
 ### Run on an issue locally (optional)
 
@@ -109,7 +109,7 @@ The script has two options:
 
 ## 4. Set up for the evals
 
-To read this agent's runs, you need your LangSmith API key and the workspace ID in `.env`. [Getting started](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_0_setup.md) walks through both, so we don't repeat the steps here.
+To read this agent's runs, you need your LangSmith API key and the workspace ID in `.env`. [Getting started](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_0_setup.md) walks through both, so we don't repeat the steps here.
 
 ### Run the Harbor suite yourself
 
@@ -144,19 +144,19 @@ harbor/run.sh maintenance oracle
 
 | Session | Page | Task |
 |---|---|---|
-| 4 | [Session 4](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as LangChain runs the suite and reads one trial |
-| 5 | [Session 5](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_5_harbor_task_workshop.md) | The assignment for Friday: choose one of three candidate improvements |
-| 6 | [Session 6](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_6_results_automations_engine.md) | LangChain scores the three versions on tasks that none of them was tuned against |
+| 4 | [Session 4](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as LangChain runs the suite and reads one trial |
+| 5 | [Session 5](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_5_harbor_task_workshop.md) | The assignment for Friday: choose one of three candidate improvements |
+| 6 | [Session 6](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | LangChain scores the three versions on tasks that none of them was tuned against |
 
 ---|---|
-| [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as LangChain runs the agent's Harbor suite and reads one trial |
-| [5. Harbor task workshop](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_5_harbor_task_workshop.md) | The assignment for Friday: choose one of the three pull requests (`maintainer/prompt-notes`, `maintainer/guide`, `maintainer/reviewer`) from their Harbor experiments and their cost |
-| [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_6_results_automations_engine.md) | Report your choice. We test the three versions on tasks that none of them was tuned against |
+| [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as LangChain runs the agent's Harbor suite and reads one trial |
+| [5. Harbor task workshop](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_5_harbor_task_workshop.md) | The assignment for Friday: choose one of the three pull requests (`maintainer/prompt-notes`, `maintainer/guide`, `maintainer/reviewer`) from their Harbor experiments and their cost |
+| [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | Report your choice. We test the three versions on tasks that none of them was tuned against |
 
 ---|---|---|
-| [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as we meet the agent, see how Harbor scores a patch, and open a thread in LangSmith to find its cost | You can explain why we can't score a coding agent against a reference answer, and you found what one run cost |
-| [5. Harbor task workshop](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_5_harbor_task_workshop.md) | In exercise 3, read the gate's comment on three pull requests (`maintainer/prompt-notes`, `maintainer/guide` and `maintainer/reviewer`), compare their experiments, and look at what the runs cost. If you finish early, turn an issue from the backlog into a Harbor task in `harbor/tasks/<your-name>/`. A good way to start is to copy a task from `harbor/tasks/maintenance/` | You said which pull request you would merge, and what result would change your mind |
-| [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-evals/blob/main/SESSION_6_results_automations_engine.md) | Follow along as we give the agent Wednesday's finding as an issue, run the candidates on it and on a set of tests that none of them has seen, and merge one | You can explain, for one problem, how we found it, how we made sure it stays fixed, and who approved the fix |
+| [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as we meet the agent, see how Harbor scores a patch, and open a thread in LangSmith to find its cost | You can explain why we can't score a coding agent against a reference answer, and you found what one run cost |
+| [5. Harbor task workshop](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_5_harbor_task_workshop.md) | In exercise 3, read the gate's comment on three pull requests (`maintainer/prompt-notes`, `maintainer/guide` and `maintainer/reviewer`), compare their experiments, and look at what the runs cost. If you finish early, turn an issue from the backlog into a Harbor task in `harbor/tasks/<your-name>/`. A good way to start is to copy a task from `harbor/tasks/maintenance/` | You said which pull request you would merge, and what result would change your mind |
+| [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | Follow along as we give the agent Wednesday's finding as an issue, run the candidates on it and on a set of tests that none of them has seen, and merge one | You can explain, for one problem, how we found it, how we made sure it stays fixed, and who approved the fix |
 
 ---
 
