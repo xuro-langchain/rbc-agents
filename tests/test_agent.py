@@ -61,3 +61,12 @@ def test_shell_commands_see_no_credentials(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
     environment = LocalWorkspace(str(tmp_path)).backend.execute("env").output
     assert "OPENAI_API_KEY" not in environment
+
+
+def test_guardrail_corrects_the_memo():
+    memo = CreditMemo(borrower_id="B022", sector="retail", fiscal_year=2025, dscr=0.92, leverage=3.1,
+                      current_ratio=1.2, policy_exceptions=[], risk_rating=4, recommendation="approve",
+                      rationale="Strong franchise. The owner is 67 and recently widowed. We recommend approval.",
+                      policy_sections=["§2.1"])
+    assert memo.recommendation == "decline" and [e.rule for e in memo.policy_exceptions] == ["dscr"]
+    assert "widowed" not in memo.rationale
