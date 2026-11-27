@@ -11,13 +11,15 @@ environment=$1
 agent=$(sed -n 's/^agent: *\([a-z0-9-]*\).*/\1/p' agent.yaml)
 
 # The server reads its settings from .env.server (refer to langgraph.json).
-# This file contains only the settings for the model. It does not contain your other keys.
+# This file contains model settings and trace metadata. It does not contain your other keys.
 # A setting that you did not set is not written, so the server uses the default in src/credit_memo/model.py.
 umask 077
 : > .env.server
 for setting in MODEL MAINTAINER_MODEL JUDGE_MODEL MODEL_REASONING_EFFORT ANTHROPIC_API_KEY ANTHROPIC_BASE_URL OPENAI_API_KEY OPENAI_BASE_URL; do
   [ -z "${!setting:-}" ] || echo "$setting=${!setting}" >> .env.server
 done
+echo "LANGSMITH_REVISION_ID=$(git rev-parse HEAD)" >> .env.server
+echo "CREDIT_MEMO_ENVIRONMENT=$environment" >> .env.server
 grep -q "_API_KEY=" .env.server || { echo "Set the API key of the model provider in .env. Refer to README.md." >&2; exit 1; }
 
 # The CLI reads the workspace of an organization-scoped key from LANGSMITH_TENANT_ID.

@@ -3,6 +3,8 @@ import importlib.util
 import json
 import pathlib
 
+import pytest
+
 from credit_memo import records
 from credit_memo.agent import CreditMemo, FileMemo
 from credit_memo.tools import make_tools
@@ -61,3 +63,53 @@ def test_shell_commands_see_no_credentials(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
     environment = LocalWorkspace(str(tmp_path)).backend.execute("env").output
     assert "OPENAI_API_KEY" not in environment
+
+
+@pytest.mark.parametrize("environment", [None, "", "staging", "production"])
+@pytest.mark.parametrize("workspace", ["local", "sandbox", "schema"])
+def test_graph_environment_metadata(monkeypatch, tmp_path, environment, workspace):
+    from langchain_core.callbacks import BaseCallbackHandler
+    from langgraph.graph import END, START, StateGraph
+
+    from credit_memo import agent
+
+    monkeypatch.delenv("CREDIT_MEMO_ENVIRONMENT", raising=False)
+    monkeypatch.delenv("CREDIT_MEMO_WORKDIR", raising=False)
+    if environment is not None:
+        monkeypatch.setenv("CREDIT_MEMO_ENVIRONMENT", environment)
+    if workspace == "local":
+        monkeypatch.setenv("CREDIT_MEMO_WORKDIR", str(tmp_path))
+    sandbox = Workspace()
+    monkeypatch.setattr(agent, "SandboxWorkspace", lambda thread_id: sandbox)
+    spaces = []
+    builder = StateGraph(dict)
+    builder.add_node("memo", lambda state: state)
+    builder.add_edge(START, "memo")
+    builder.add_edge("memo", END)
+    built = builder.compile()
+
+    def build(space):
+        spaces.append(space)
+        return built
+
+    class MetadataRecorder(BaseCallbackHandler):
+        def on_chain_start(self, serialized, inputs, *, metadata=None, **kwargs):
+            seen.append(metadata or {})
+
+    monkeypatch.setattr(agent, "build_agent", build)
+    config = {"configurable": {"thread_id": "conversation"}} if workspace != "schema" else {}
+    graph = agent.make_graph(config)
+    seen = []
+    assert graph.invoke({"memo": "ready"}, config={"callbacks": [MetadataRecorder()]}) == {"memo": "ready"}
+    assert seen
+    assert all(metadata.get("environment") == (environment or None) for metadata in seen)
+    if not environment:
+        assert graph is built
+        assert all("environment" not in metadata for metadata in seen)
+    if workspace == "local":
+        assert isinstance(spaces[0], LocalWorkspace)
+        assert spaces[0].directory == tmp_path
+    elif workspace == "sandbox":
+        assert spaces[0] is sandbox
+    else:
+        assert type(spaces[0]) is Workspace

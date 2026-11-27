@@ -175,5 +175,8 @@ def make_graph(config: RunnableConfig):
     """The entry point in langgraph.json. Each conversation thread gets one sandbox."""
     thread_id = config.get("configurable", {}).get("thread_id")
     if os.environ.get("CREDIT_MEMO_WORKDIR"):   # The agent is already inside a container, such as a Harbor trial.
-        return build_agent(LocalWorkspace(os.environ["CREDIT_MEMO_WORKDIR"]))
-    return build_agent(SandboxWorkspace(thread_id) if thread_id else Workspace())
+        graph = build_agent(LocalWorkspace(os.environ["CREDIT_MEMO_WORKDIR"]))
+    else:
+        graph = build_agent(SandboxWorkspace(thread_id) if thread_id else Workspace())
+    environment = os.environ.get("CREDIT_MEMO_ENVIRONMENT")
+    return graph.with_config(metadata={"environment": environment}) if environment else graph
