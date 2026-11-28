@@ -45,7 +45,10 @@ def deployment_url(environment: str) -> str:
     if not bound.runtime_bindings:
         raise SystemExit(f"The {environment} environment has no deployment. Run scripts/deploy.sh {environment}.")
     deployment = bound.runtime_bindings[0].source_id
-    return client.request_with_retries("GET", f"/v2/deployments/{deployment}").json()["url"]
+    url = client.request_with_retries("GET", f"/v2/deployments/{deployment}").json()["url"]
+    if not url:
+        raise SystemExit(f"The {environment} deployment does not serve yet. Run scripts/deploy.sh {environment}.")
+    return url
 
 
 def deployment_client(environment: str):

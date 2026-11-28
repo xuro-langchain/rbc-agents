@@ -26,3 +26,6 @@ unset LANGSMITH_AGENT_ID LANGSMITH_AGENT_ENVIRONMENT   # The flags below give th
 
 uvx --from "langgraph-cli>=0.4.32" langgraph deploy \
   --agent-id "$agent" --agent-environment "$environment" --remote --no-input
+
+# The CLI stops waiting after a few minutes and still exits with 0. Wait until the new revision serves.
+uv run -q python scripts/wait_deployed.py "$environment"
