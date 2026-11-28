@@ -8,6 +8,7 @@ directory.
 from __future__ import annotations
 
 import functools
+import os
 import pathlib
 
 from deepagents.backends import LangSmithSandbox, LocalShellBackend
@@ -37,11 +38,17 @@ class Workspace:
         """Release the workspace now."""
 
 
+def sandbox_client() -> SandboxClient:
+    """A sandbox client for the workspace in LANGSMITH_WORKSPACE_ID. A key that reaches several workspaces needs it named."""
+    workspace = os.environ.get("LANGSMITH_WORKSPACE_ID")
+    return SandboxClient(headers={"X-Tenant-Id": workspace} if workspace else None)
+
+
 class SandboxWorkspace(Workspace):
     """One LangSmith sandbox for one conversation. The first turn creates it. Later turns reuse it."""
 
     def __init__(self, thread_id: str):
-        self.client = SandboxClient()
+        self.client = sandbox_client()
         self.name = f"credit-memo-{thread_id}"
         try:
             self.sandbox = self.client.get_sandbox(self.name)
@@ -89,7 +96,7 @@ class LocalWorkspace(Workspace):
 
 @functools.lru_cache
 def _image_id() -> str:
-    image = next((s.id for s in SandboxClient().list_snapshots() if s.name == IMAGE), None)
+    image = next((s.id for s in sandbox_client().list_snapshots() if s.name == IMAGE), None)
     if image is None:
         raise RuntimeError(f"The sandbox image {IMAGE} does not exist. Run scripts/build_image.py.")
     return image

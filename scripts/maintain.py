@@ -20,7 +20,7 @@ import subprocess
 import tempfile
 import uuid
 
-from credit_memo.workspace import IDLE_SECONDS, SUITE_IMAGE
+from credit_memo.workspace import IDLE_SECONDS, SUITE_IMAGE, sandbox_client
 from deepagents.backends import LangSmithSandbox
 from langsmith.sandbox import SandboxClient
 
@@ -69,7 +69,7 @@ def work(issue: str, checkout: pathlib.Path, environment: str) -> str:
     os.environ |= {"LANGSMITH_AGENT_ID": "creditlib-maintainer", "LANGSMITH_AGENT_ENVIRONMENT": environment}
     from creditlib_maintainer import agent as maintainer
 
-    client = SandboxClient()
+    client = sandbox_client()
     sandbox = new_sandbox(client, checkout, getattr(maintainer, "GUIDE", None))   # A candidate build defines GUIDE.
     try:
         graph = maintainer.build_agent(LangSmithSandbox(sandbox=sandbox))

@@ -6,12 +6,11 @@ credit-analytics is the image that each analyst sandbox boots from. Its version 
 creditlib-suite is the repository that the coding agent's Harbor tasks start from. Its version is in
 harbor/environments/creditlib/VERSION.
 """
-from credit_memo.workspace import IMAGE, IMAGE_DIR, SUITE_DIR, SUITE_IMAGE
-from langsmith.sandbox import SandboxClient
+from credit_memo.workspace import IMAGE, IMAGE_DIR, SUITE_DIR, SUITE_IMAGE, sandbox_client
 
 FOLDERS = {IMAGE: IMAGE_DIR, SUITE_IMAGE: SUITE_DIR}
 
-client = SandboxClient()
+client = sandbox_client()
 built = {snapshot.name for snapshot in client.list_snapshots()}
 for image, folder in FOLDERS.items():
     if image in built:
