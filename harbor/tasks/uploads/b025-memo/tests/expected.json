@@ -1,0 +1,10 @@
+{
+  "fiscal_year": 2025,
+  "dscr": 1.09,
+  "leverage": 3.2,
+  "current_ratio": 1.3,
+  "exceptions": [
+    "dscr"
+  ],
+  "recommendation": "approve_with_exceptions"
+}

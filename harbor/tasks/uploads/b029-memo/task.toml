@@ -1,0 +1,22 @@
+schema_version = "1.4"
+artifacts = ["/work/output"]
+
+[task]
+name = "credit-memo/b029-memo"
+version = "1.0.0"
+description = "Credit memo for Tidewater Civil Contractors Ltd. (B029)"
+keywords = ["credit-memo", "construction", "client_upload"]
+
+# The verifier runs in a separate container. The agent cannot see tests/ or expected.json.
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
