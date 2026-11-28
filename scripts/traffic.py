@@ -11,6 +11,7 @@ policies and evaluators facts that they can use without the trace content.
 """
 import argparse
 import json
+import os
 import pathlib
 import random
 import sys
@@ -47,6 +48,12 @@ def deployment_url(environment: str) -> str:
     return client.request_with_retries("GET", f"/v2/deployments/{deployment}").json()["url"]
 
 
+def deployment_client(environment: str):
+    """A client for that deployment. The header names the workspace, for a key that can reach more than one."""
+    workspace = os.environ.get("LANGSMITH_WORKSPACE_ID")
+    return get_sync_client(url=deployment_url(environment), headers={"X-Tenant-Id": workspace} if workspace else None)
+
+
 def conversation(client, turns: list[str], metadata: dict) -> bool:
     """Run one conversation. Return False if a turn failed, so that one failure does not stop the others."""
     thread = client.threads.create(metadata=metadata)
@@ -72,7 +79,7 @@ def main() -> None:
     extras = json.loads(args.extras.read_text()) if args.extras else []
 
     rng = random.Random(args.seed)
-    client = get_sync_client(url=deployment_url(args.environment))
+    client = deployment_client(args.environment)
     planned = []
     for _ in range(args.n):
         b = rng.choice(list(borrowers().values()))
