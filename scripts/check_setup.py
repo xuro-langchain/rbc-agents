@@ -41,6 +41,9 @@ def load_env() -> None:
         if not re.search(rf"(?m)^{setting}=\S", path.read_text()):
             stop(f"{setting} is empty in .env.", f"Add it ({GUIDE}, step 5).")
     ok(".env has your LangSmith API key and the workspace ID")
+    if not re.search(r"(?m)^YOUR_NAME=\S", path.read_text()):
+        stop("YOUR_NAME is empty in .env.", f"Add a line such as YOUR_NAME=priya ({GUIDE}, step 5). Session 2 names your branch with it.")
+    ok(f".env has your name: {os.environ['YOUR_NAME']}")
 
 
 def latest_run(client, project_id):

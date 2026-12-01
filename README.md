@@ -15,7 +15,7 @@ The rest of this page is about the credit memo agent:
 2. [How we evaluate it](#2-how-we-evaluate-it)
 3. [Set up the agent](#3-set-up-the-agent)
 4. [Set up for the evals](#4-set-up-for-the-evals)
-5. [Assignments](#5-assignments)
+5. [Exercises](#5-exercises)
 
 Then: [the coding agent](#coding-agent-creditlib-maintainer) and a [reference](#reference).
 
@@ -138,7 +138,7 @@ git clone https://github.com/xuro-langchain/rbc-pantheon-platform.git pantheon-p
 
 ---
 
-## 5. Assignments
+## 5. Exercises
 
 Each session has a page with the full instructions, in the [course repository](https://github.com/xuro-langchain/rbc-eval-course). Both weeks follow the same order: LangChain presents on Monday, we build together on Wednesday, and LangChain presents the results on Friday.
 

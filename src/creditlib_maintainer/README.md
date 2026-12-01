@@ -6,7 +6,7 @@
 2. [How we evaluate it](#2-how-we-evaluate-it)
 3. [Set up the agent](#3-set-up-the-agent)
 4. [Set up for the evals](#4-set-up-for-the-evals)
-5. [Assignments](#5-assignments)
+5. [Exercises](#5-exercises)
 
 ---
 
@@ -140,17 +140,17 @@ harbor/run.sh maintenance oracle
 
 ---
 
-## 5. Assignments
+## 5. Exercises
 
 | Session | Page | Task |
 |---|---|---|
 | 4 | [Session 4](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as LangChain runs the suite and reads one trial |
-| 5 | [Session 5](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_5_harbor_task_workshop.md) | The assignment for Friday: choose one of three candidate improvements |
+| 5 | [Session 5](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_5_harbor_task_workshop.md) | The exercise for session 6: choose one of three candidate improvements |
 | 6 | [Session 6](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | LangChain scores the three versions on tasks that none of them was tuned against |
 
 ---|---|
 | [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as LangChain runs the agent's Harbor suite and reads one trial |
-| [5. Harbor task workshop](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_5_harbor_task_workshop.md) | The assignment for Friday: choose one of the three pull requests (`maintainer/prompt-notes`, `maintainer/guide`, `maintainer/reviewer`) from their Harbor experiments and their cost |
+| [5. Harbor task workshop](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_5_harbor_task_workshop.md) | The exercise for session 6: choose one of the three pull requests (`maintainer/prompt-notes`, `maintainer/guide`, `maintainer/reviewer`) from their Harbor experiments and their cost |
 | [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | Report your choice. We test the three versions on tasks that none of them was tuned against |
 
 ---|---|---|
