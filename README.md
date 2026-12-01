@@ -62,12 +62,12 @@ Two terms from this series appear throughout. A **gate** runs an experiment on e
 |---|---|---|---|
 | Checks against a reference | Does the memo match a memo that a person wrote for the same borrower? | [`evals/evaluators.py`](evals/evaluators.py), with the reference memos in [`evals/reference_memos.json`](evals/reference_memos.json) | 1 |
 | Checks with a fixed rule | Does every memo follow a rule that applies to all agents, such as "no personal identifiers"? | The [platform repository](https://github.com/xuro-langchain/rbc-pantheon-platform), under `evaluators/standard/` | 1 |
-| Code evaluators with no reference | Is the memo consistent with itself and with the policy? This works on production traffic, where there is no reference memo | Written in session 2 | 2 |
-| LLM judges | Is there a problem in the wording that code can't find? | Written in session 2 | 2 |
-| Trajectory evaluators | How did the agent get to its answer? These read the tool calls and what the tools returned | Written in session 2 | 2 |
+| Code evaluators with no reference | Is the memo consistent with itself and with the policy? This works on production traffic, where there is no reference memo | Written in the week 1 exercise | Week 1 exercise |
+| LLM judges | Is there a problem in the wording that code can't find? | Written in the week 1 exercise | Week 1 exercise |
+| Trajectory evaluators | How did the agent get to its answer? These read the tool calls and what the tools returned | Written in the week 1 exercise | Week 1 exercise |
 | Harbor tasks | Did the agent leave the right files behind? A hidden script grades the result after the agent stops | [`harbor/tasks/`](harbor/tasks/) | 4 and 5 |
 
-Session 2 also covers review by a person, with annotation queues.
+The week 1 exercise also covers review by a person, with annotation queues.
 
 ### Release path
 
@@ -140,16 +140,16 @@ git clone https://github.com/xuro-langchain/rbc-pantheon-platform.git pantheon-p
 
 ## 5. Exercises
 
-Each session has a page with the full instructions, in the [course repository](https://github.com/xuro-langchain/rbc-eval-course). Both weeks follow the same order: LangChain presents on Monday, we build together on Wednesday, and LangChain presents the results on Friday.
+Each session that LangChain presents has a page with the full instructions, in the [course repository](https://github.com/xuro-langchain/rbc-eval-course), and each week has an exercise page. Both weeks follow the same order: LangChain presents on Monday and goes through the week's exercise, RBC meets the LangSmith product team on Wednesday, and on Friday RBC shows its work and LangChain presents the results.
 
 | Session | Bring | Exercise |
 |---|---|---|
 | [0. Setup](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_0_setup.md) | | Set up, and run `scripts/check_setup.py` |
 | [1. The agent and example evaluators](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_1_agent_and_example_evaluators.md) | A working setup | |
-| [2. Evaluator workshop](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_2_evaluator_workshop.md) | Evaluator ideas | A pull request with your evaluator, in the platform repository |
+| [Week 1 exercise](https://github.com/xuro-langchain/rbc-eval-course/blob/main/EXERCISE_WEEK_1_evaluators.md) | | Evaluators that you built, a pull request with one of them in the platform repository, and your choice between three candidate improvements |
 | [3. Results, enterprise readiness and CI/CD](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_3_results_readiness_cicd.md) | Your choice between three candidate improvements, with scores | |
 | [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | | |
-| [5. Harbor task workshop](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_5_harbor_task_workshop.md) | Task ideas | A pull request with your Harbor tasks |
+| [Week 2 exercise](https://github.com/xuro-langchain/rbc-eval-course/blob/main/EXERCISE_WEEK_2_harbor_tasks.md) | | A pull request with your Harbor tasks, and your choice between three candidate improvements for the coding agent |
 | [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | Your choice between three candidate improvements for the coding agent | |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has guidelines for the shared repositories: branch names, where your files go, and what CI does on your pull request.
