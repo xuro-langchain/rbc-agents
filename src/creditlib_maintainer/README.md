@@ -1,6 +1,6 @@
 # The coding agent: creditlib-maintainer
 
-`creditlib-maintainer` is a coding agent that patches the bank's statement library from an issue that an analyst wrote. We meet it in session 4 and work with it through session 6. All data in this repository is synthetic.
+`creditlib-maintainer` is a coding agent that patches the bank's statement library from an issue that an analyst wrote. We meet it in session 3 and work with it through session 4. All data in this repository is synthetic.
 
 1. [What the agent does](#1-what-the-agent-does)
 2. [How we evaluate it](#2-how-we-evaluate-it)
@@ -144,19 +144,19 @@ harbor/run.sh maintenance oracle
 
 | Session | Page | Task |
 |---|---|---|
-| 4 | [Session 4](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as LangChain runs the suite and reads one trial |
+| 3 | [Session 3](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_3_harbor_and_example_tasks.md) | Follow along as LangChain runs the suite and reads one trial |
 | Exercise | [Week 2 exercise](https://github.com/xuro-langchain/rbc-eval-course/blob/main/EXERCISE_WEEK_2_harbor_tasks.md) | Choose one of three candidate improvements |
-| 6 | [Session 6](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | LangChain scores the three versions on tasks that none of them was tuned against |
+| 4 | [Session 4](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_results_automations_engine.md) | LangChain scores the three versions on tasks that none of them was tuned against |
 
 ---|---|
-| [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as LangChain runs the agent's Harbor suite and reads one trial |
+| [3. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_3_harbor_and_example_tasks.md) | Follow along as LangChain runs the agent's Harbor suite and reads one trial |
 | [Week 2 exercise](https://github.com/xuro-langchain/rbc-eval-course/blob/main/EXERCISE_WEEK_2_harbor_tasks.md) | Choose one of the three pull requests (`maintainer/prompt-notes`, `maintainer/guide`, `maintainer/reviewer`) from their Harbor experiments and their cost |
-| [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | Report your choice. We test the three versions on tasks that none of them was tuned against |
+| [4. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_results_automations_engine.md) | Report your choice. We test the three versions on tasks that none of them was tuned against |
 
 ---|---|---|
-| [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | Follow along as we meet the agent, see how Harbor scores a patch, and open a thread in LangSmith to find its cost | You can explain why we can't score a coding agent against a reference answer, and you found what one run cost |
+| [3. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_3_harbor_and_example_tasks.md) | Follow along as we meet the agent, see how Harbor scores a patch, and open a thread in LangSmith to find its cost | You can explain why we can't score a coding agent against a reference answer, and you found what one run cost |
 | [Week 2 exercise](https://github.com/xuro-langchain/rbc-eval-course/blob/main/EXERCISE_WEEK_2_harbor_tasks.md) | In part 5, read the gate's comment on three pull requests (`maintainer/prompt-notes`, `maintainer/guide` and `maintainer/reviewer`), compare their experiments, and look at what the runs cost. If you finish early, turn an issue from the backlog into a Harbor task in `harbor/tasks/<your-name>/`. A good way to start is to copy a task from `harbor/tasks/maintenance/` | You said which pull request you would merge, and what result would change your mind |
-| [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | Follow along as we give the agent the finding from the week 2 exercise as an issue, run the candidates on it and on a set of tests that none of them has seen, and merge one | You can explain, for one problem, how we found it, how we made sure it stays fixed, and who approved the fix |
+| [4. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_results_automations_engine.md) | Follow along as we give the agent the finding from the week 2 exercise as an issue, run the candidates on it and on a set of tests that none of them has seen, and merge one | You can explain, for one problem, how we found it, how we made sure it stays fixed, and who approved the fix |
 
 ---
 

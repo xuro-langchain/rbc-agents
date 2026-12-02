@@ -129,7 +129,7 @@ uv run python scripts/check_setup.py
 
 **You should see** a list of `ok` lines that ends with `You are ready for the first session.` If a line starts with `FIX`, it says what to change.
 
-Sessions 2, 3 and 6 use the platform repository. Clone it next to this one:
+Sessions 2 and 4 and the week 1 exercise use the platform repository. Clone it next to this one:
 
 ```bash
 cd ..
@@ -147,10 +147,10 @@ Each session that LangChain presents has a page with the full instructions, in t
 | [0. Setup](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_0_setup.md) | | Set up, and run `scripts/check_setup.py` |
 | [1. The agent and example evaluators](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_1_agent_and_example_evaluators.md) | A working setup | |
 | [Week 1 exercise](https://github.com/xuro-langchain/rbc-eval-course/blob/main/EXERCISE_WEEK_1_evaluators.md) | | Evaluators that you built, a pull request with one of them in the platform repository, and your choice between three candidate improvements |
-| [3. Results, enterprise readiness and CI/CD](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_3_results_readiness_cicd.md) | Your choice between three candidate improvements, with scores | |
-| [4. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_harbor_and_example_tasks.md) | | |
+| [2. Results, enterprise readiness and CI/CD](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_2_results_readiness_cicd.md) | Your choice between three candidate improvements, with scores | |
+| [3. Harbor and example tasks](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_3_harbor_and_example_tasks.md) | | |
 | [Week 2 exercise](https://github.com/xuro-langchain/rbc-eval-course/blob/main/EXERCISE_WEEK_2_harbor_tasks.md) | | A pull request with your Harbor tasks, and your choice between three candidate improvements for the coding agent |
-| [6. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_6_results_automations_engine.md) | Your choice between three candidate improvements for the coding agent | |
+| [4. Results, automations and Engine](https://github.com/xuro-langchain/rbc-eval-course/blob/main/SESSION_4_results_automations_engine.md) | Your choice between three candidate improvements for the coding agent | |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has guidelines for the shared repositories: branch names, where your files go, and what CI does on your pull request.
 
@@ -158,7 +158,7 @@ Each session that LangChain presents has a page with the full instructions, in t
 
 ## Coding agent: creditlib-maintainer
 
-This repository has a second agent. `creditlib-maintainer` is a coding agent that patches `creditlib`, the bank's statement library, from an issue that an analyst writes. We use it in sessions 4 to 6.
+This repository has a second agent. `creditlib-maintainer` is a coding agent that patches `creditlib`, the bank's statement library, from an issue that an analyst writes. We use it in sessions 3 and 4.
 
 Its [README](src/creditlib_maintainer/README.md) has the same five parts as this page, and its session pages are in the same folder.
 
