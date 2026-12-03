@@ -27,3 +27,15 @@ def test_reads_a_client_upload(tmp_path):
 def test_latest_year_of_a_core_banking_export(tmp_path):
     latest = creditlib.load_latest(statement(tmp_path / "B001.csv"))
     assert latest == {"fiscal_year": 2025, "revenue": 1200.0, "total_debt": 300.0}
+
+
+def test_public_functions_have_type_hints():
+    import inspect
+
+    import trend
+
+    for func in (creditlib.read_statements, creditlib.load_latest, trend.growth):
+        hints = inspect.get_annotations(func)
+        params = [p for p in inspect.signature(func).parameters]
+        assert "return" in hints, func.__name__
+        assert all(p in hints for p in params), func.__name__
