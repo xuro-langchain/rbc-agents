@@ -18,8 +18,9 @@ from langchain.agents.structured_output import ToolStrategy
 from langchain_core.load import dumpd
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
+from credit_memo import guardrail
 from credit_memo.model import build_model, retry_flagged_requests
 from credit_memo.tools import make_tools
 from credit_memo.workspace import LocalWorkspace, SandboxWorkspace, Workspace
@@ -48,6 +49,12 @@ class CreditMemo(BaseModel):
     rationale: str = Field(description="Three to six sentences for credit committee")
     policy_sections: list[str] = Field(description="Policy section ids relied on, e.g. §2.1")
 
+    @model_validator(mode="before")
+    @classmethod
+    def guarded(cls, memo: dict) -> dict:
+        """Every memo passes through the output guardrail before it leaves the agent."""
+        return guardrail.correct(memo)
+
     def in_words(self) -> str:
         """The memo as Markdown, for the person who asked for it."""
         exceptions = [f"- **{RATIOS[e.rule]}:** {e.actual:.2f}x against a limit of {e.limit:.2f}x. {e.mitigant}"
@@ -75,13 +82,18 @@ PROMPT = """You are a commercial credit analyst at a Canadian bank. You prepare 
 memos for credit committee from the borrower file and the Commercial Credit Policy.
 
 1. Call get_borrower. It stages the borrower's statements in your workspace.
-2. Compute DSCR, leverage and current ratio for the most recent fiscal year by
-   writing and running Python with `execute`, using the statements_file path
+2. Compute the policy ratios (§2) for the most recent fiscal year by writing
+   and running Python with `execute`, using the statements_file path
    get_borrower gives you. Read a statement file only with the bank's analytics
    library, which model risk has approved for this work:
    `from creditlib import load_latest` returns the most recent fiscal year's
    figures as {"fiscal_year": ..., line_item: value, ...}. Do not open, print or
-   parse a statement file in any other way.
+   parse a statement file in any other way. Use the policy's
+   definitions exactly:
+     EBITDA        = revenue - cost_of_goods_sold - operating_expenses
+     DSCR          = (EBITDA - income_tax) / (interest_expense + current_portion_ltd)
+     leverage      = total_debt / EBITDA
+     current ratio = current_assets / current_liabilities
 3. Look up the definitions and limits in the policy.
 4. Return the memo. Round ratios to two decimals.
 
