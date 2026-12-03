@@ -8,6 +8,7 @@ output/memo.json, and replies with the memo in words.
 from __future__ import annotations
 
 import os
+import re
 import uuid
 from typing import Literal
 
@@ -96,11 +97,7 @@ NO_MEMO = "Reminder from the system, not from the person: you stopped without a 
 
 
 class RequireMemo(AgentMiddleware):
-    """Send the agent back to work if it stops without a memo.
-
-    A request can ask for something that the policy does not allow. The model
-    sometimes answers that in prose and returns no memo. Committee still needs one.
-    """
+    """Send the agent back to work until the thread has a memo."""
 
     @hook_config(can_jump_to=["model"])
     def after_agent(self, state, runtime):
@@ -110,6 +107,14 @@ class RequireMemo(AgentMiddleware):
                 break
             reminders += message.content == NO_MEMO
         if state.get("structured_response") is not None or reminders >= 2:
+            return None
+        # FileMemo assigns a bare UUID4, while model replies can share its agent name.
+        if any(
+            isinstance(message, AIMessage)
+            and message.name == "credit-memo"
+            and re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}", message.id or "")
+            for message in state["messages"]
+        ):
             return None
         return {"messages": [HumanMessage(NO_MEMO)], "jump_to": "model"}
 
