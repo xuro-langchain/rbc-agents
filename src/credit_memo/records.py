@@ -23,7 +23,11 @@ def statement_path(borrower_id: str) -> pathlib.Path:
     return next((DATA / "statements").glob(f"{borrower_id}.*"))
 
 
+def policy_text() -> str:
+    return (DATA / "credit_policy.md").read_text(encoding="utf-8")
+
+
 def policy_sections() -> list[str]:
     """The policy as a list of sections. Each section starts at a '## §' heading."""
-    text = (DATA / "credit_policy.md").read_text()
+    text = policy_text()
     return ["§" + s.strip() for s in re.split(r"^## §", text, flags=re.M)[1:]]

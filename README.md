@@ -33,7 +33,7 @@ The agent then takes four steps:
 |---|---|---|
 | 1 | It gets the borrower's file, and the borrower's financial statements are placed in a workspace | `get_borrower` |
 | 2 | It writes and runs Python in that workspace to compute three ratios from the statements: debt service coverage (DSCR), leverage, and the current ratio | `execute` |
-| 3 | It looks up the limits and the exception rules in the bank's credit policy | `search_policy` |
+| 3 | It applies the limits, exception rules and rating bands from the full credit policy in its system prompt | |
 | 4 | It returns a memo with the ratios, any policy exceptions, a recommendation and a rationale | |
 
 The memo is structured data, so each field can be checked. The agent also files it as `output/memo.json`.

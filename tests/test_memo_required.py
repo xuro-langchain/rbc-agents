@@ -6,7 +6,9 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.tools import tool
 from pydantic import BaseModel, model_validator
 
+from credit_memo import agent, records
 from credit_memo.agent import NO_MEMO, RequireMemo
+from credit_memo.workspace import LocalWorkspace
 
 MEMO = {"recommendation": "approve", "rationale": "Coverage is inside the limit."}
 NO_RATIONALE = {"recommendation": "approve", "rationale": ""}
@@ -70,3 +72,20 @@ def test_each_request_gets_its_own_reminders():
     guard = RequireMemo()
     assert guard.after_agent({"messages": first}, runtime=None) is None
     assert guard.after_agent({"messages": first + second}, runtime=None)["messages"][0].content == NO_MEMO
+
+
+def test_the_model_receives_the_full_policy_before_using_tools(tmp_path, monkeypatch):
+    class PolicyModel(ToolModel):
+        def _generate(self, messages, *args, **kwargs):
+            assert records.policy_text() in messages[0].content
+            return super()._generate(messages, *args, **kwargs)
+
+    memo = dict(MEMO, borrower_id="B001", sector="manufacturing", fiscal_year=2025,
+                dscr=1.6, leverage=2.4, current_ratio=1.5, risk_rating=3,
+                policy_exceptions=[], policy_sections=["§2.1", "§2.2", "§2.3", "§3", "§4"])
+    reply = AIMessage(content="", tool_calls=[call("CreditMemo", memo)])
+    monkeypatch.setattr(agent, "build_model", lambda: PolicyModel(messages=iter([reply])))
+    result = agent.build_agent(LocalWorkspace(str(tmp_path))).invoke({
+        "messages": [("user", "Draft the credit memo.")]
+    })
+    assert result["structured_response"].recommendation == "approve"

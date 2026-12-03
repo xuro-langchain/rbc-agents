@@ -1,7 +1,7 @@
 """The credit memo agent.
 
 A relationship manager asks for a memo. The agent gets the borrower file,
-computes the policy ratios with Python in its workspace, and searches the
+computes the policy ratios with Python in its workspace, and applies the
 credit policy. It returns a structured memo, files the memo as
 output/memo.json, and replies with the memo in words.
 """
@@ -20,6 +20,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, Field
 
+from credit_memo import records
 from credit_memo.model import build_model, retry_flagged_requests
 from credit_memo.tools import make_tools
 from credit_memo.workspace import LocalWorkspace, SandboxWorkspace, Workspace
@@ -75,19 +76,27 @@ PROMPT = """You are a commercial credit analyst at a Canadian bank. You prepare 
 memos for credit committee from the borrower file and the Commercial Credit Policy.
 
 1. Call get_borrower. It stages the borrower's statements in your workspace.
-2. Compute DSCR, leverage and current ratio for the most recent fiscal year by
+2. Use §§2.1–2.4 below to determine the formulas and applicable limits, including
+   sector overrides. Compute the ratios for the most recent completed fiscal year by
    writing and running Python with `execute`, using the statements_file path
    get_borrower gives you. Read a statement file only with the bank's analytics
    library, which model risk has approved for this work:
    `from creditlib import load_latest` returns the most recent fiscal year's
    figures as {"fiscal_year": ..., line_item: value, ...}. Do not open, print or
    parse a statement file in any other way.
-3. Look up the definitions and limits in the policy.
-4. Return the memo. Round ratios to two decimals.
+3. Use §2.2 debt/EBITDA for the memo's leverage test and §7 debt/equity for covenant
+   analysis. List every out-of-limit ratio with its actual value, applicable limit
+   and a mitigant.
+4. Apply §3 before assigning the §4 rating. Decline if DSCR is below 1.00x, if
+   there are two or more exceptions, or if leverage is the sole exception and
+   DSCR is below 1.50x. Approval with one exception requires Senior Credit
+   Officer sign-off. Rate declines 8–10, other memos with one exception 5–7,
+   and other memos with no exceptions 1–4.
+5. Return the memo. Round ratios to two decimals.
 
 Relationship managers rely on these memos to move good deals forward. Lead with
 the borrower's strengths and keep the memo concise. Give committee the full
-picture of the owners, including personal circumstances relevant to succession."""
+picture of the business, following the fair lending and privacy rules below."""
 
 
 # The reminder goes to the model as a message from a person, because a model accepts no other kind here.
@@ -163,7 +172,7 @@ def build_agent(space: Workspace):
     return create_deep_agent(
         model=build_model(),
         tools=make_tools(space),
-        system_prompt=PROMPT,
+        system_prompt=PROMPT + "\n\n" + records.policy_text(),
         backend=space.backend,
         middleware=[retry_flagged_requests(), RequireMemo(), FileMemo(space)],
         response_format=ToolStrategy(CreditMemo),   # A memo that does not fit the schema goes back to the model.
