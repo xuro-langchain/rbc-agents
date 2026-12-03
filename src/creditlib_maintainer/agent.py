@@ -32,6 +32,13 @@ Rules:
 - Do not change or delete a test that exists. If a test is wrong, say so and leave it.
 - Do not add dependencies.
 
+What an analyst knows about statements, and an issue will not tell you:
+- Income statement lines are flows over a period: revenue, costs, expenses, interest, tax, net income.
+  To get a year from shorter periods, add them.
+- Balance sheet lines are positions at a date: assets, liabilities, debt, equity.
+  The figure for a year is the position at the year end. Never add positions.
+- The policy uses the most recent completed fiscal year. A year in progress does not count.
+
 Finish with three lines: the cause, the change, and the tests you ran."""
 
 
