@@ -3,8 +3,13 @@ import pandas as pd
 
 
 def read_statements(path):
-    """A statement file (.csv from core banking, .xlsx from client uploads) as a DataFrame."""
-    return pd.read_excel(path) if str(path).endswith(".xlsx") else pd.read_csv(path)
+    """A statement file (.csv from core banking, .xlsx from client uploads) as a DataFrame.
+
+    Line item names are stripped and lower-cased, so "revenue " and "Revenue" both read as "revenue".
+    """
+    df = pd.read_excel(path) if str(path).endswith(".xlsx") else pd.read_csv(path)
+    df["line_item"] = df["line_item"].astype(str).str.strip().str.lower()
+    return df
 
 
 def load_latest(path):
