@@ -12,4 +12,6 @@ def load_latest(path):
     df = read_statements(path).set_index("line_item")
     year = max(int(str(c).removeprefix("FY")) for c in df.columns)
     # Core banking exports put the current year first.
-    return {"fiscal_year": year, **df.iloc[:, 0].astype(float).to_dict()}
+    # A line item listed more than once (e.g. one row per division) is added up.
+    figures = df.iloc[:, 0].astype(float).groupby(level=0, sort=False).sum()
+    return {"fiscal_year": year, **figures.to_dict()}
