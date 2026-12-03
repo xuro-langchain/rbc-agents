@@ -3,18 +3,23 @@
 The agent gets one issue. It works in the library's folder with file tools and a
 shell: it reproduces the issue, changes the library, and runs the tests.
 
+
+
 You cannot grade this agent from its answer. Many patches are correct, and a
 confident summary can describe a patch that does not work. The Harbor suite in
 harbor/tasks/maintenance grades the library as the agent left it, with tests
 that the agent never sees.
+When the agent says that it is done, a reviewer grades the work (refer to review.py).
 """
 import os
 import shutil
 import subprocess
 
-from credit_memo.model import build_maintainer_model, retry_flagged_requests
+from credit_memo.model import build_maintainer_model, build_model, retry_flagged_requests
 from deepagents import create_deep_agent
 from deepagents.backends import LocalShellBackend
+
+from creditlib_maintainer.review import review_middleware
 
 PROMPT = """You maintain creditlib, a small Python library that credit analysts use to read \
 borrowers' financial statements. The library is creditlib.py in the working directory. \
@@ -65,13 +70,14 @@ def build_agent(backend):
     """The agent, with its files and its shell on the backend. The backend must be a sandbox:
     the agent runs the commands that it chooses, anywhere that the backend lets it."""
     return create_deep_agent(model=build_maintainer_model(), system_prompt=PROMPT, backend=backend,
-                             middleware=[retry_flagged_requests()], name="creditlib-maintainer")
+                             middleware=[retry_flagged_requests(), *review_middleware(backend, build_model())],
+                             name="creditlib-maintainer")
 
 
 def make_graph(config: dict):
     """The entry point for Harbor. The agent is inside the trial's sandbox, so its shell is the sandbox's shell."""
     directory = os.environ.get("CREDITLIB_DIR", ".")
-    # Shell commands get an empty environment, so the shell's environment has no credentials.
+    # Shell commands get an empty environment, so code that the model writes sees no credentials.
     backend = LocalShellBackend(root_dir=directory, virtual_mode=False, timeout=120,
                                 env={"PATH": "/usr/local/bin:/usr/bin:/bin"})
     return build_agent(backend).with_config(metadata=trace_metadata(directory))
