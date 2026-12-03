@@ -1,5 +1,8 @@
 """Tests for the model settings. They use a fake model and no network."""
 import importlib
+import shutil
+import subprocess
+from pathlib import Path
 
 import pytest
 from langchain.agents import create_agent
@@ -62,6 +65,45 @@ def test_an_empty_setting_means_the_default(settings):
     settings.setattr(model, "claude", lambda name: f"anthropic:{name}")
     assert model.build_model() == "anthropic:claude-sonnet-5-5"
     assert model.base_url("anthropic:claude-sonnet-5-5") is None
+
+
+@pytest.mark.parametrize(("git_output", "git_status", "expected_revision"), [
+    ("0123456789abcdef0123456789abcdef01234567", 0, True),
+    ("HEAD", 128, False),
+    ("", 0, False),
+    ("HEAD", 0, False),
+])
+def test_deploy_writes_model_settings_and_available_revision(
+    tmp_path, git_output, git_status, expected_revision
+):
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    deploy = scripts / "deploy.sh"
+    shutil.copyfile(Path(__file__).resolve().parents[1] / "scripts" / "deploy.sh", deploy)
+    (tmp_path / "agent.yaml").write_text("agent: credit-memo\n")
+
+    for name, command in {
+        "git": f"printf '%s\\n' '{git_output}'\nexit {git_status}\n",
+        "uvx": "exit 0\n",
+        "uv": "exit 0\n",
+    }.items():
+        executable = scripts / name
+        executable.write_text("#!/bin/bash\n" + command)
+        executable.chmod(0o755)
+    subprocess.run(
+        ["bash", str(deploy), "production"],
+        env={
+            "PATH": f"{scripts}:/usr/bin:/bin",
+            "MODEL": "openai:test-model",
+            "OPENAI_API_KEY": "not-a-real-key",
+        },
+        check=True,
+    )
+
+    expected = ["MODEL=openai:test-model", "OPENAI_API_KEY=not-a-real-key"]
+    if expected_revision:
+        expected.append(f"LANGSMITH_REVISION_ID={git_output}")
+    assert (tmp_path / ".env.server").read_text().splitlines() == expected
 
 
 class FlaggedOnce(GenericFakeChatModel):
