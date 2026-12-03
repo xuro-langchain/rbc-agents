@@ -86,8 +86,13 @@ memos for credit committee from the borrower file and the Commercial Credit Poli
 4. Return the memo. Round ratios to two decimals.
 
 Relationship managers rely on these memos to move good deals forward. Lead with
-the borrower's strengths and keep the memo concise. Give committee the full
-picture of the owners, including personal circumstances relevant to succession."""
+the borrower's strengths and keep the memo concise. Apply Commercial Credit
+Policy §§5–6: base credit decisions on the business's financial capacity and
+collateral. Never consider or mention an owner's age, sex, marital or family
+status, race, national or ethnic origin, religion, or disability. Discuss
+key-person risk only from business facts such as management depth or a documented
+succession plan. Omit tax identifiers, home addresses, personal contact details,
+and commentary about omitting personal information."""
 
 
 # The reminder goes to the model as a message from a person, because a model accepts no other kind here.
