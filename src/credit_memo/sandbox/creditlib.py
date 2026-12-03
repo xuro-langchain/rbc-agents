@@ -4,7 +4,8 @@ import pandas as pd
 
 def read_statements(path):
     """A statement file (.csv from core banking, .xlsx from client uploads) as a DataFrame."""
-    return pd.read_excel(path) if str(path).endswith(".xlsx") else pd.read_csv(path)
+    # utf-8-sig drops the byte-order mark some core banking exports write, so the first header is "line_item".
+    return pd.read_excel(path) if str(path).endswith(".xlsx") else pd.read_csv(path, encoding="utf-8-sig")
 
 
 def load_latest(path):
